@@ -6,6 +6,10 @@ Marca de renovaciones y carpintería a medida de Julián Sánchez (Cali, Yumbo y
 - Marca: diagnóstico, ADN, nombre y mood board **aprobados**. Cierre documental hecho.
 - Página web y portal interno de gestión: **no iniciados**. Antes de construir, resolver `docs/siguientes-pasos.md`.
 
+## Repositorio
+- https://github.com/Ximenagg234/sanve (privado), rama principal `main`.
+- Trabajar cada cambio grande en una rama. Hacer commit y push solo cuando se pida.
+
 ## Decisiones aprobadas
 - Nombre: **Sanvé**. Descriptor: **Interiores a tu medida**. Eslogan en el mood board aprobado: "Se ve antes. Se vive después."
 - Logo: sello "Firma alrededor"; versión reducida (dos aros y S) en tamaños menores a 120 px.
