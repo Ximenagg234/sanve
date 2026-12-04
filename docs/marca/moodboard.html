@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mood board de marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@300;400;500&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=IBM+Plex+Mono:wght@300;400&family=Italiana&family=Jost:wght@300;400;500&family=Karla:wght@300;400;500&family=Marcellus&family=Mulish:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f1ec;color:#1f1b18;font:300 15px/1.6 Jost,sans-serif}
+main{max-width:1180px;margin:auto;padding:0 16px 80px}
+h1{font:400 clamp(34px,6vw,64px)/1.05 "Cormorant Garamond",serif;padding:56px 0 8px}
+h2{font:400 32px "Cormorant Garamond",serif;margin:64px 0 6px;border-top:1px solid #1f1b1833;padding-top:24px}
+h3{font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:22px 0 10px}
+p.n{max-width:70ch;color:#5d554e}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:16px}
+.box{background:#fff;padding:18px;min-width:0}
+.warn{color:#8e3b27;font-size:13px}
+button{font:400 13px Jost,sans-serif;background:#fff;border:1px solid #1f1b1833;padding:8px 14px;cursor:pointer;color:inherit}
+button[aria-pressed=true]{background:#1f1b18;color:#fff;border-color:#1f1b18}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.sw{display:flex;height:120px}.sw div{flex:1;display:flex;align-items:flex-end;padding:6px;font:400 10px monospace;writing-mode:vertical-rl}
+#controls{position:sticky;top:0;z-index:5;background:#f4f1ecf2;padding:10px 0;border-bottom:1px solid #1f1b1822;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+select{width:100%;font:400 14px Jost,sans-serif;padding:8px;background:#fff;border:1px solid #1f1b1833}
+label{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+svg{display:block;max-width:100%}
+.stage{display:grid;place-items:center;min-height:230px;padding:24px;color:var(--ink);background:var(--bg)}
+.apps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:16px}
+.app{min-width:0}.app>small{display:block;margin-bottom:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{aspect-ratio:1.75;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px;box-shadow:0 8px 22px #0002;font-family:var(--fb);font-size:10px;text-align:center}
+.ig{background:var(--paper);color:var(--ink);padding:18px;font-family:var(--fb);font-size:13px}
+.av{width:86px;height:86px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;padding:19px;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:14px}.tiles div{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:8px;font-family:var(--fd);font-size:14px;line-height:1.2;background-size:cover;background-position:center}
+.web{background:var(--bg);color:var(--ink);font-family:var(--fb)}
+.web nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.web .hero{padding:44px 18px}.web h4{font:400 34px/1.1 var(--fd);max-width:13em}.web .cta{display:inline-block;margin-top:18px;padding:10px 18px;background:var(--ac);color:#fff;font-size:12px}
+.shirt{background:var(--paper);display:grid;place-items:center;padding:12px}
+.seal{background:linear-gradient(120deg,color-mix(in srgb,var(--wood) 82%,#000),var(--wood));display:grid;place-items:center;min-height:230px}
+.plate{background:#1a1714;color:#d9d2c6;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;padding:30px;box-shadow:0 3px 10px #0006}
+.mini{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:#fff;color:#000;padding:20px}
+.inv{background:#000;color:#fff;padding:14px}
+.dir{display:flex;flex-direction:column}.dir .stage{min-height:180px}
+.type{font-size:15px}.type big{display:block;font-size:34px;line-height:1.15}
+a{color:inherit}
+ul{padding-left:18px}
+#favs li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Mood board de marca</h1>
+<p class="n">Renovación y carpintería a medida. Idea central aprobada: <b>lujo cercano</b>. Mira las cuatro direcciones, mezcla nombre, logo, color y letra, y guarda tus combinaciones favoritas. Los logos son <b>bocetos conceptuales</b>, no artes finales.</p>
+
+<h2>1. Cuatro direcciones</h2>
+<p class="n">Cada una es una forma distinta de contar la marca. Toca "Probar" para verla aplicada.</p>
+<div class="grid" id="dirs"></div>
+
+<h2>2. Mezclador</h2>
+<div id="controls">
+ <div><label for="sn">Nombre</label><select id="sn"></select></div>
+ <div><label for="sl">Logo</label><select id="sl"></select></div>
+ <div><label for="sp">Paleta</label><select id="sp"></select></div>
+ <div><label for="sf">Letras</label><select id="sf"></select></div>
+ <div class="row" style="grid-column:1/-1"><button id="save">♡ Guardar esta combinación</button><button id="rnd">Sorpréndeme</button></div>
+</div>
+<p class="n" id="note" style="margin-top:12px"></p>
+<div id="live">
+ <div class="stage" id="hero" style="min-height:330px"></div>
+ <div class="sw" id="sw"></div>
+ <div class="apps">
+  <div class="app"><small>Tarjeta (frente y reverso)</small><div class="cards" id="cards"></div></div>
+  <div class="app"><small>Perfil de Instagram</small><div class="ig" id="ig"></div></div>
+  <div class="app"><small>Cabecera web</small><div class="web" id="web"></div></div>
+  <div class="app"><small>Uniforme</small><div class="shirt" id="shirt"></div></div>
+  <div class="app"><small>Sello en el mueble (placa grabada)</small><div class="seal"><div class="plate" id="plate"></div></div></div>
+  <div class="app"><small>Prueba a una tinta y en pequeño</small><div class="mini" id="mini"></div></div>
+ </div>
+</div>
+<h3>Mis favoritas</h3>
+<ul id="favs"></ul>
+
+<h2>3. Nombres posibles</h2>
+<div class="grid" id="names"></div>
+
+<h2>4. Paletas y letras</h2>
+<div class="grid" id="pals"></div>
+<div class="grid" id="fonts"></div>
+<p class="n" style="margin-top:12px">Todas las fuentes están en Google Fonts bajo licencia SIL Open Font License, que permite uso comercial. Conviene confirmar la licencia al descargarlas.</p>
+
+<h2>5. Materiales, texturas y fotografía</h2>
+<div class="grid">
+ <div class="box"><h3>Materiales de la marca</h3><ul><li>Tablero con acabado roble o nogal (decir siempre qué es)</li><li>Frentes mate: grafito, lino, salvia</li><li>Herraje negro o acero cepillado</li><li>Piedra clara o negra mate</li><li>Luz cálida integrada (cerca de 3000 K)</li><li>Papel algodón sin brillo; grabado o bajorrelieve</li></ul></div>
+ <div class="box"><h3>Fotografía: sí</h3><ul><li>Luz natural lateral</li><li>Cámara a la altura del pecho, verticales rectas</li><li>Espacio despejado, uno o dos objetos</li><li>Por proyecto: general, medio, detalle de herraje, manos trabajando</li><li>Antes y después desde el mismo punto</li></ul></div>
+ <div class="box"><h3>Fotografía: no</h3><ul><li>Collages, stickers, textos encima</li><li>Cables, herramientas olvidadas, juguetes</li><li>Flash directo o luz azul de techo</li><li>Gran angular que deforma</li><li>Marcas de agua de otras apps</li></ul></div>
+ <div class="box"><h3>Referencias externas</h3><p class="warn">Trabajo ajeno: solo para inspirar.</p><ul>
+  <li><a href="https://www.molteni.it/en/eu/landing/molteni-mondo-history" target="_blank" rel="noopener">Molteni&amp;C</a></li>
+  <li><a href="https://www.poliform.it/" target="_blank" rel="noopener">Poliform</a></li>
+  <li><a href="https://integraespacios.com.co/carpinteria-arquitectonica-cali" target="_blank" rel="noopener">Integra Espacios (competidor)</a></li>
+  <li><a href="https://www.pinterest.com/search/pins/?q=luxury%20walnut%20joinery%20interior" target="_blank" rel="noopener">Pinterest: carpintería en nogal</a></li>
+  <li><a href="https://www.pinterest.com/search/pins/?q=quiet%20luxury%20wardrobe" target="_blank" rel="noopener">Pinterest: vestier sobrio</a></li>
+  <li><a href="https://www.pinterest.com/search/pins/?q=minimal%20serif%20branding%20interior%20studio" target="_blank" rel="noopener">Pinterest: identidad para estudios</a></li></ul></div>
+</div>
+<h3>Prueba con tus fotos</h3>
+<p class="n">Elige hasta 6 fotos de los trabajos propios: aparecen en el perfil de Instagram y la cabecera web del mezclador. No se suben a ningún lado y se borran al recargar.</p>
+<input type="file" id="photos" accept="image/*" multiple style="margin-top:10px">
+
+<h2>6. Mi recomendación y lo que falta</h2>
+<p class="n"><b>Julián Sánchez · logo Firma · paleta Nogal y lino · Cormorant + Jost.</b> Es la que mejor expresa "quien diseña contigo responde". Si prefieren una marca separada de la persona: Sanvé · Ensamble · Grafito y roble · Italiana + Karla.</p>
+<p class="n" style="margin-top:10px"><b>Un diseñador debe refinar:</b> dibujo propio de letras y monograma, espaciado, convertir textos a curvas, versiones horizontal, vertical y mínima, prueba real de grabado y bordado, valores CMYK y Pantone, contraste, y revisión de parecidos con marcas existentes.</p>
+</main>
+<script>
+const NAMES=[
+ {n:"Julián Sánchez",d:"Taller de autor",s:"Tu casa, con nombre propio",m:"El autor que responde en persona.",c:"SIC: no apareció por nombre. Nombre común.",ini:"JS"},
+ {n:"Sanvé",d:"Interiores en madera",s:"Se ve antes. Se vive después.",m:"SÁNchez + VEta.",c:"SIC: no apareció exacto. sanve.com registrado.",ini:"S"},
+ {n:"Umbral",d:"Renovación y carpintería",s:"Del otro lado, tu casa",m:"El paso del antes al después.",c:"Riesgo alto: marcas registradas en la SIC. No recomendado.",ini:"U",bad:1},
+ {n:"Estancia",d:"Interiores a medida",s:"Espacios para quedarse",m:"Un lugar para permanecer.",c:"Conflictos sin verificar.",ini:"E"},
+ {n:"Ensamble",d:"Taller de carpintería",s:"Todo encaja",m:"La unión de piezas y de visión.",c:"Conflictos sin verificar.",ini:"E"},
+ {n:"Morada",d:"Carpintería y renovación",s:"Hecha para habitarte",m:"El hogar propio.",c:"Conflictos sin verificar.",ini:"M"}];
+const PALS=[
+ {n:"Nogal y lino",ink:"#2B211C",bg:"#EDE6DB",ac:"#8A6A4F",wood:"#6B4A35",paper:"#FBF8F3"},
+ {n:"Grafito y roble",ink:"#1F2326",bg:"#E7E5E0",ac:"#7D6544",wood:"#A98F6C",paper:"#F8F7F4"},
+ {n:"Salvia y arcilla",ink:"#26352E",bg:"#F1EADF",ac:"#8E4F38",wood:"#9A7656",paper:"#FCF9F4"},
+ {n:"Noche y bronce",ink:"#14202B",bg:"#E9E4DA",ac:"#85684B",wood:"#4F3A2C",paper:"#FAF8F4"}];
+const USE=["Texto, logo","Fondo principal","Acento (poco)","Material","Fondo claro"];
+const FONTS=[
+ {n:"Cormorant + Jost",d:"Cormorant Garamond",b:"Jost",f:"Clásica, de autor",w:500,up:1,ls:.16},
+ {n:"Italiana + Karla",d:"Italiana",b:"Karla",f:"Alta costura, delgada",w:400,up:1,ls:.14},
+ {n:"Marcellus + Mulish",d:"Marcellus",b:"Mulish",f:"Serena, atemporal",w:400,up:1,ls:.14},
+ {n:"Fraunces + Figtree",d:"Fraunces",b:"Figtree",f:"Cálida y cercana",w:300,up:0,ls:0},
+ {n:"Archivo + Plex Mono",d:"Archivo",b:"IBM Plex Mono",f:"Arquitectónica, precisa",w:500,up:1,ls:.2}];
+const LOGOS=[
+ {n:"Firma",t:"Nombre protagonista y monograma entre dos líneas."},
+ {n:"Ensamble",t:"Dos piezas que encajan: la visión del cliente y el oficio."},
+ {n:"Vano",t:"Una puerta que se abre: el antes y el después."},
+ {n:"Sello",t:"Marca circular, como firma grabada en cada mueble."}];
+const DIRS=[
+ {t:"A. Autor",x:"Galería privada. Todo gira en torno a la firma.",s:[0,0,0,0]},
+ {t:"B. Precisión",x:"Estudio de arquitectura. Para clientes exigentes y arquitectos.",s:[1,1,1,4]},
+ {t:"C. Hogar",x:"Cálida y cercana. El sueño cumplido.",s:[3,2,2,3]},
+ {t:"D. Herencia",x:"Pieza firmada. Sobria y nocturna.",s:[0,3,3,2]}];
+
+const cv=document.createElement('canvas').getContext('2d');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function T(txt,x,y,size,fam,w,ls,anchor='middle'){return `<text x="${x}" y="${y}" font-family="'${fam}'" font-size="${size}" font-weight="${w}" letter-spacing="${ls*size}" text-anchor="${anchor}" fill="currentColor">${esc(txt)}</text>`}
+function width(t,size,fam,w,ls){cv.font=`${w} ${size}px "${fam}"`;return cv.measureText(t).width+ls*size*t.length}
+function mark(l,N,F){ // símbolo en caja 100x100
+ const i=N.ini;
+ if(l==0)return `<path d="M14 14H86M14 86H86" stroke="currentColor" stroke-width="1.5"/>`+T(i,50,i.length>1?66:69,i.length>1?44:56,F.d,F.w,-.02);
+ if(l==1)return `<path fill="currentColor" d="M12 12H88V44H62L70 56H30L38 44H12Z"/><path fill="currentColor" d="M12 50H31L22 63H78L69 50H88V88H12Z"/>`;
+ if(l==2)return `<path fill="none" stroke="currentColor" stroke-width="5" d="M24 90V10H76V90"/><path fill="currentColor" d="M36 22L62 32V80L36 90Z"/>`;
+ return `<circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width=".8"/>`+T(i,50,i.length>1?63:67,i.length>1?36:48,F.d,F.w,0);
+}
+const icon=(l,N,F,h=60)=>`<svg viewBox="0 0 100 100" height="${h}" width="${h}" role="img" aria-label="${N.n}">${mark(l,N,F)}</svg>`;
+function lockup(l,N,F,maxw=420,horizontal=false){
+ const name=F.up?N.n.toUpperCase():N.n, desc=N.d.toUpperCase();
+ const nw=width(name,44,F.d,F.w,F.ls), dw=width(desc,13,F.b,400,.3);
+ let W,H,body;
+ if(horizontal){W=100+Math.max(nw,dw)+10;H=100;
+  body=`<g transform="translate(10 14) scale(.72)">${mark(l,N,F)}</g>`+T(name,100,55,44,F.d,F.w,F.ls,'start')+T(desc,101,80,13,F.b,400,.3,'start')}
+ else{W=Math.max(nw,dw,110)+30;H=210;
+  body=`<g transform="translate(${W/2-50} 4)">${mark(l,N,F)}</g>`+T(name,W/2,162,44,F.d,F.w,F.ls)+T(desc,W/2,194,13,F.b,400,.3)}
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${maxw}px" role="img" aria-label="${N.n}, ${N.d}">${body}</svg>`;
+}
+const vars=(P,F)=>`--ink:${P.ink};--bg:${P.bg};--ac:${P.ac};--wood:${P.wood};--paper:${P.paper};--fd:'${F.d}';--fb:'${F.b}'`;
+const $=id=>document.getElementById(id);
+let st=[0,0,0,0],pics=[];
+function fill(id,arr){$(id).innerHTML=arr.map((a,i)=>`<option value="${i}">${a.n}</option>`).join('')}
+fill('sn',NAMES);fill('sl',LOGOS);fill('sp',PALS);fill('sf',FONTS);
+const IDS=['sn','sl','sp','sf'];
+IDS.forEach((id,k)=>$(id).onchange=e=>{st[k]=+e.target.value;render()});
+function render(){
+ IDS.forEach((id,k)=>$(id).value=st[k]);
+ const N=NAMES[st[0]],l=st[1],P=PALS[st[2]],F=FONTS[st[3]];
+ $('live').style.cssText=vars(P,F);
+ $('note').innerHTML=`<b>${LOGOS[l].n}:</b> ${LOGOS[l].t} <span class="${N.bad?'warn':''}">${N.c}</span>`;
+ $('hero').innerHTML=lockup(l,N,F,520);
+ $('sw').innerHTML=['ink','bg','ac','wood','paper'].map((k,i)=>`<div style="background:${P[k]};color:${i==1||i==4?P.ink:'#fff'}">${P[k]} · ${USE[i]}</div>`).join('');
+ $('cards').innerHTML=`<div class="card" style="background:${P.ink};color:${P.bg}">${icon(l,N,F,50)}</div><div class="card" style="background:${P.paper};color:${P.ink}">${lockup(l,N,F,150,true)}<p style="margin-top:8px">${N.s}<br>Cali y alrededores</p></div>`;
+ const tiles=['Antes','Después','Detalle',N.s,'Render','Obra','Material','Proceso','Entrega'];
+ $('ig').innerHTML=`<div style="display:flex;gap:14px;align-items:center"><div class="av">${icon(l,N,F,50)}</div><div><b>${N.n} · ${N.d}</b><br>Diseñamos tu espacio contigo: lo ves antes de construirlo.<br>Cocinas · Vestieres · Carpintería a medida<br>Cali y alrededores</div></div><div class="tiles">${tiles.map((t,i)=>{const p=pics[i%(pics.length||1)];const c=[P.wood,P.bg,P.ink][i%3];return p&&i!=3?`<div style="background-image:url(${p})"></div>`:`<div style="background:${c};color:${i%3==1?P.ink:P.bg}">${t}</div>`}).join('')}</div>`;
+ $('web').innerHTML=`<nav>${lockup(l,N,F,170,true)}<span>Proyectos · Proceso · Contacto</span></nav><div class="hero" ${pics[0]?`style="background:linear-gradient(#0008,#0008),url(${pics[0]}) center/cover;color:#fff"`:''}><h4>${N.s}</h4><p style="margin-top:10px">Carpintería a medida para tu casa, en Cali y alrededores.</p><span class="cta">Agenda una visita</span></div>`;
+ $('shirt').innerHTML=`<svg viewBox="0 0 300 220" style="max-width:340px;color:${P.bg}"><path fill="${P.ink}" d="M95 15L40 40 15 100 55 115 65 90V215H235V90L245 115 285 100 260 40 205 15Q150 55 95 15Z"/><g transform="translate(170 75) scale(.36)">${mark(l,N,F)}</g>${T(F.up?N.n.toUpperCase():N.n,188,125,8,F.d,F.w,F.ls)}</svg>`;
+ $('plate').innerHTML=icon(l,N,F,90);
+ $('mini').innerHTML=lockup(l,N,F,200,true)+icon(l,N,F,48)+icon(l,N,F,32)+icon(l,N,F,18)+`<div class="inv">${icon(l,N,F,32)}</div>`;
+}
+function build(){
+ $('dirs').innerHTML=DIRS.map((d,i)=>{const[n,l,p,f]=d.s,N=NAMES[n],P=PALS[p],F=FONTS[f];return `<div class="box dir" style="${vars(P,F)}"><h3>${d.t}</h3><div class="stage">${lockup(l,N,F,260)}</div><div class="sw" style="height:34px">${[P.ink,P.bg,P.ac,P.wood,P.paper].map(c=>`<div style="background:${c}"></div>`).join('')}</div><p style="margin:10px 0">${d.x}<br><small>${LOGOS[l].n} · ${P.n} · ${F.n}</small></p><button data-d="${i}">Probar</button></div>`}).join('');
+ $('names').innerHTML=NAMES.map((N,i)=>`<div class="box"><div style="font:400 32px 'Cormorant Garamond'">${N.n}</div><p>${N.d}<br><i>${N.s}</i></p><p style="margin:8px 0">${N.m}</p><p class="${N.bad?'warn':''}" style="font-size:13px;margin-bottom:10px">${N.c}</p><button data-n="${i}">Probar</button></div>`).join('');
+ $('pals').innerHTML=PALS.map((P,i)=>`<div class="box"><h3>${P.n}</h3><div class="sw">${['ink','bg','ac','wood','paper'].map((k,j)=>`<div style="background:${P[k]};color:${j==1||j==4?P.ink:'#fff'}">${P[k]}</div>`).join('')}</div><p style="font-size:12px;margin:8px 0">${USE.join(' · ')}</p><button data-p="${i}">Probar</button></div>`).join('');
+ $('fonts').innerHTML=FONTS.map((F,i)=>`<div class="box type"><h3>${F.n}</h3><big style="font-family:'${F.d}'">Hecho a tu medida</big><p style="font-family:'${F.b}'">Clóset en tono nogal, zapatera con luz por sensor. 0123456789</p><p style="margin:8px 0"><small>${F.f}</small></p><button data-f="${i}">Probar</button></div>`).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.d!=null)st=[...DIRS[d.d].s];else if(d.n!=null)st[0]=+d.n;else if(d.p!=null)st[2]=+d.p;else if(d.f!=null)st[3]=+d.f;else if(d.go!=null)st=favs[d.go].slice();else if(d.del!=null){favs.splice(d.del,1);store();return}else return;
+ render();$('controls').scrollIntoView({behavior:'smooth'})});
+let favs=[];try{favs=JSON.parse(localStorage.getItem('favs'))||[]}catch(e){}
+function store(){try{localStorage.setItem('favs',JSON.stringify(favs))}catch(e){}$('favs').innerHTML=favs.length?favs.map((s,i)=>`<li>${NAMES[s[0]].n} · ${LOGOS[s[1]].n} · ${PALS[s[2]].n} · ${FONTS[s[3]].n} <button data-go="${i}">Ver</button> <button data-del="${i}">Quitar</button></li>`).join(''):'<li>Aún no hay. Guarda la primera y envíame el texto.</li>'}
+$('save').onclick=()=>{if(!favs.some(f=>f.join()==st.join()))favs.push(st.slice());store()};
+$('rnd').onclick=()=>{st=[NAMES,LOGOS,PALS,FONTS].map(a=>Math.floor(Math.random()*a.length));render()};
+$('photos').onchange=e=>{pics=[...e.target.files].slice(0,6).map(f=>URL.createObjectURL(f));render()};
+function all(){build();render();store()}
+all();
+Promise.all(FONTS.flatMap(F=>[document.fonts.load(`${F.w} 40px "${F.d}"`),document.fonts.load(`400 13px "${F.b}"`)])).then(all,all);
+</script>
+</body>
+</html>
