@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400" color="#2B211C" fill="currentColor" role="img" aria-label="Sanvé">
+  <!-- Boceto conceptual: convertir la S a curvas antes de producir. -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="5"/>
+  <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="100" y="137" font-family="Tinos, 'Times New Roman', serif" font-size="108" text-anchor="middle">S</text>
+</svg>

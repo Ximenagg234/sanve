@@ -1,0 +1,65 @@
+/* Sanvé: tokens de marca para web y portal. Ver manual-de-marca.md */
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap");
+
+:root {
+  /* Color base */
+  --sv-nogal: #2b211c;
+  --sv-lino: #ede6db;
+  --sv-marfil: #fbf8f3;
+  --sv-nuez: #6b4a35;
+  --sv-roble: #8a6a4f;
+  --sv-arena: #b9ab98;
+
+  /* Color por función */
+  --sv-fondo: var(--sv-lino);
+  --sv-superficie: var(--sv-marfil);
+  --sv-texto: var(--sv-nogal);
+  --sv-texto-secundario: var(--sv-nuez);
+  --sv-texto-inverso: var(--sv-lino);
+  --sv-accion: var(--sv-nogal);
+  --sv-accion-hover: var(--sv-nuez);
+  --sv-detalle: var(--sv-roble);
+  --sv-borde: var(--sv-arena);
+  --sv-foco: var(--sv-nuez);
+
+  /* Estados para el portal (propuesta, no incluidos en el mood board) */
+  --sv-exito: #3f5a44;
+  --sv-alerta: #7a5416;
+  --sv-error: #8e3b27;
+
+  /* Tipografía */
+  --sv-fuente-titulo: "Tinos", "Times New Roman", serif;
+  --sv-fuente-texto: "Jost", "Segoe UI", sans-serif;
+  --sv-texto-xs: 0.75rem;
+  --sv-texto-s: 0.875rem;
+  --sv-texto-m: 1rem;
+  --sv-texto-l: 1.25rem;
+  --sv-titulo-s: 1.5rem;
+  --sv-titulo-m: 2.125rem;
+  --sv-titulo-l: clamp(2.25rem, 5vw, 3.5rem);
+  --sv-peso-normal: 400;
+  --sv-peso-medio: 500;
+  --sv-linea-titulo: 1.2;
+  --sv-linea-texto: 1.65;
+  --sv-tracking-etiqueta: 0.2em;
+  --sv-tracking-marca: 0.26em;
+
+  /* Espaciado (base 4 px) */
+  --sv-espacio-1: 0.25rem;
+  --sv-espacio-2: 0.5rem;
+  --sv-espacio-3: 0.75rem;
+  --sv-espacio-4: 1rem;
+  --sv-espacio-5: 1.5rem;
+  --sv-espacio-6: 2rem;
+  --sv-espacio-7: 3rem;
+  --sv-espacio-8: 4rem;
+  --sv-espacio-9: 6rem;
+
+  /* Forma */
+  --sv-radio: 2px;
+  --sv-radio-circulo: 50%;
+  --sv-linea: 1px;
+  --sv-sombra: 0 14px 34px rgb(43 33 28 / 0.14);
+  --sv-ancho-max: 71.25rem;
+  --sv-transicion: 200ms ease;
+}

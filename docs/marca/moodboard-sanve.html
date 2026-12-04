@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sellos Sanvé</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Cormorant+Garamond:wght@500&family=Italiana&family=Marcellus&family=Tinos&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f7f4ef;color:#2b211c;font:15px/1.55 Tinos,"Times New Roman",serif}
+main{max-width:1180px;margin:auto;padding:0 16px 70px}
+h1{font-weight:400;font-size:clamp(34px,6vw,58px);padding:40px 0 4px}
+h2{font-weight:400;font-size:28px;margin:44px 0 12px}
+#bar{position:sticky;top:0;z-index:3;background:#f7f4ef;padding:12px 0;border-bottom:1px solid #2b211c33;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block}
+input,select{width:100%;font:inherit;padding:8px;background:#fff;border:1px solid #2b211c33}
+button{font:inherit;background:#fff;border:1px solid #2b211c44;padding:7px 14px;cursor:pointer;color:#2b211c}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));margin-top:18px}
+.v{background:var(--bg);color:var(--ink);padding:22px 16px 14px;text-align:center;display:flex;flex-direction:column;min-width:0}
+.v.on{outline:3px solid var(--ink)}
+svg{display:block;margin:auto;max-width:100%;fill:currentColor}
+.name{font-family:var(--f);font-size:38px;letter-spacing:.24em;padding-left:.24em;margin-top:16px;line-height:1.2}
+.desc{font-family:var(--f);font-size:11px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;margin-top:4px;overflow-wrap:anywhere}
+.v h3{font-weight:400;font-size:17px;margin-top:18px;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding-top:10px}
+.v p{font-size:13px;opacity:.8;flex:1;margin-bottom:10px}
+.v .row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.apps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.app{min-height:260px;display:grid;place-items:center;align-content:center;padding:22px;text-align:center;min-width:0}
+.dark{background:var(--ink);color:var(--bg)}.light{background:var(--bg);color:var(--ink)}
+.wood{background:linear-gradient(120deg,#33231a,var(--wood));color:#eadfce}
+.card{width:min(100%,300px);aspect-ratio:1.75;display:grid;place-items:center;align-content:center;box-shadow:0 10px 26px #0003}
+.small{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center;background:#fff;color:#000}
+li{margin:6px 0 6px 18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Sanvé: variantes del sello</h1>
+<p>Todas nacen del que te encantó. Escribe el texto que quieras, cambia color y letra, y toca "Ver aplicado". Son bocetos conceptuales.</p>
+<div id="bar">
+ <div><label for="d">Texto de abajo</label><input id="d" value="Interiores a tu medida" maxlength="40"></div>
+ <div><label for="p">Color</label><select id="p"></select></div>
+ <div><label for="f">Letra</label><select id="f"></select></div>
+</div>
+<div class="grid" id="grid"></div>
+<h2 id="t">Aplicado</h2>
+<div class="apps" id="apps"></div>
+<h2>Mis favoritas</h2>
+<ul id="favs"></ul>
+</main>
+<script>
+const PALS=[["Nogal y lino (la de tu foto)","#2B211C","#EDE6DB","#6B4A35"],["Grafito y roble","#1F2326","#E7E5E0","#8D7352"],["Salvia","#26352E","#F1EADF","#6F5139"],["Noche y bronce","#14202B","#E9E4DA","#5A4231"],["Lino sobre nogal","#EDE6DB","#4A342A","#6B4A35"],["Blanco y negro","#111111","#FFFFFF","#444444"]];
+const FONTS=[["Tinos (como en tu foto)","Tinos"],["Cormorant Garamond","Cormorant Garamond"],["Marcellus","Marcellus"],["Italiana","Italiana"],["Bodoni Moda","Bodoni Moda"]];
+let uid=0,sel=0,F="Tinos",desc="Interiores a tu medida";
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const txt=(t,x,y,s,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="'${F}','Times New Roman',serif" font-size="${s}" ${extra}>${t}</text>`;
+const S=(s=96,y=133,x=100)=>txt('S',x,y,s);
+const c=(r,w,x=100,y=100)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="currentColor" stroke-width="${w}"/>`;
+const path=(d,w)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}"/>`;
+function around(top,bottom,r1,r2,s){const a='a'+(++uid),b='b'+uid;
+ const fit=(t,r)=>Math.min(s,Math.PI*r*.8/(t.length*.82));
+ const arc=(id,d,t,r)=>`<path id="${id}" d="${d}" fill="none"/><text font-family="'${F}','Times New Roman',serif" font-size="${fit(t,r)}" letter-spacing="${fit(t,r)*.2}"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${t}</textPath></text>`;
+ return arc(a,`M${100-r1} 100A${r1} ${r1} 0 0 1 ${100+r1} 100`,top,r1)+arc(b,`M${100-r2} 100A${r2} ${r2} 0 0 0 ${100+r2} 100`,bottom,r2)}
+const D=()=>esc(desc.toUpperCase());
+const V=[
+ ["El original, afinado","Tu favorito: dos aros con proporción más delicada.",()=>c(94,3.5)+c(82,1)+S(104,136)],
+ ["Firma alrededor","El nombre y la frase viven dentro del sello.",()=>c(96,2.5)+c(58,1)+around('SANVÉ',D(),70,83,21)+S(72,125)+'<circle cx="23" cy="100" r="2.5"/><circle cx="177" cy="100" r="2.5"/>'],
+ ["La tilde","El aro se abre y la tilde de Sanvé lo completa. El más propio.",()=>path('M169 38A93 93 0 1 1 129 12',3)+'<path d="M142 36L164 7L172 12Z"/>'+c(80,1)+S(104,136)],
+ ["Aro abierto","El aro respira arriba y abajo; la S, grande, manda.",()=>path('M124 16A87 87 0 0 1 124 184M76 184A87 87 0 0 1 76 16',2.5)+S(190,164)],
+ ["Arco","Un vano de medio punto: entrar a casa.",()=>path('M32 192V76A68 68 0 0 1 168 76V192Z',3)+path('M43 181V76A57 57 0 0 1 157 76V181Z',1)+S(104,140)],
+ ["Óvalo","Camafeo vertical, muy joyería.",()=>'<ellipse cx="100" cy="100" rx="70" ry="94" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="100" cy="100" rx="60" ry="84" fill="none" stroke="currentColor" stroke-width="1"/>'+S(112,139)],
+ ["Ochavado","Esquinas biseladas, como un canto bien trabajado.",()=>path('M61 6H139L194 61V139L139 194H61L6 139V61Z',3)+path('M65 17H135L183 65V135L135 183H65L17 135V65Z',1)+S(104,136)],
+ ["Monograma SV","Sánchez y veta entrelazadas.",()=>c(94,3.5)+c(84,1)+txt('S',78,122,100)+txt('V',123,151,100)],
+ ["Excéntrico","Tres aros descentrados: profundidad sin dibujar madera.",()=>c(94,3)+c(78,1.2,100,108)+c(64,.8,100,115)+S(80,142)],
+ ["Marquetería","Círculo dentro de un cuadro, como una incrustación.",()=>path('M8 8H192V192H8Z',3)+c(84,1)+S(104,136)],
+ ["Sello lleno","En negativo, con presencia de lacre.",()=>`<path fill-rule="evenodd" d="M100 4a96 96 0 1 0 .1 0ZM100 17a83 83 0 1 1-.1 0Z"/>`+c(74,1)+S(104,136)],
+ ["Mínimo","Un solo aro finísimo y mucho aire.",()=>c(94,1.2)+S(78,126)]];
+const icon=(i,h)=>`<svg viewBox="0 0 200 200" width="${h}" height="${h}" role="img" aria-label="Sanvé, ${V[i][0]}">${V[i][2]()}</svg>`;
+const word=(size=38)=>`<div class="name" style="font-size:${size}px">SANVÉ</div><div class="desc" style="font-size:${Math.max(8,size*.29)}px">${esc(desc)}</div>`;
+const $=id=>document.getElementById(id);
+$('p').innerHTML=PALS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+$('f').innerHTML=FONTS.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');
+let favs=[];try{favs=JSON.parse(localStorage.getItem('sanve'))||[]}catch(e){}
+function render(){
+ const P=PALS[$('p').value];F=FONTS[$('f').value][1];desc=$('d').value;
+ document.body.style.cssText=`--ink:${P[1]};--bg:${P[2]};--wood:${P[3]};--f:'${F}','Times New Roman',serif`;
+ $('grid').innerHTML=V.map((v,i)=>`<div class="v ${i==sel?'on':''}">${icon(i,170)}${word(32)}<h3>${i+1}. ${v[0]}</h3><p>${v[1]}</p><div class="row"><button data-see="${i}">Ver aplicado</button><button data-fav="${i}">♡ Guardar</button></div></div>`).join('');
+ $('t').textContent=`Aplicado: ${sel+1}. ${V[sel][0]}`;
+ $('apps').innerHTML=`<div class="app light">${icon(sel,150)}${word(40)}</div><div class="app dark">${icon(sel,150)}${word(40)}</div><div class="app wood"><div>${icon(sel,150)}</div><p style="margin-top:12px">Grabado en el mueble</p></div><div class="app light"><div class="card dark">${icon(sel,100)}</div></div><div class="app light"><div class="card" style="background:#fffdf9">${icon(sel,54)}${word(24)}</div></div><div class="app light"><div class="dark" style="width:150px;height:150px;border-radius:50%;display:grid;place-items:center">${icon(sel,112)}</div><p style="margin-top:12px">Foto de perfil</p></div><div class="app small">${[90,56,36,22].map(h=>icon(sel,h)).join('')}<p style="width:100%">Prueba a una tinta y en pequeño</p></div>`;
+ $('favs').innerHTML=favs.length?favs.map((n,i)=>`<li>${n+1}. ${V[n][0]} <button data-see="${n}">Ver</button> <button data-del="${i}">Quitar</button></li>`).join(''):'<li>Aún no hay favoritas.</li>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.see!=null)sel=+d.see;if(d.fav!=null&&!favs.includes(+d.fav))favs.push(+d.fav);if(d.del!=null)favs.splice(d.del,1);
+ try{localStorage.setItem('sanve',JSON.stringify(favs))}catch(x){}render();if(d.see!=null)$('t').scrollIntoView({behavior:'smooth'})});
+['d','p','f'].forEach(id=>$(id).addEventListener('input',render));
+render();document.fonts.ready.then(render);
+</script>
+</body>
+</html>
