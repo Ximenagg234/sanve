@@ -64,7 +64,7 @@ dl{margin:20px 0 26px}dl div{display:flex;justify-content:space-between;gap:16px
 .col{width:38px;height:38px;border-radius:50%;border:1px solid var(--arena);cursor:pointer}
 .col[aria-pressed=true]{outline:2px solid var(--nogal);outline-offset:3px}
 .parte{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-bottom:12px;font-size:.9rem}
-.parte em{grid-column:2;font-style:normal;font-size:.74rem;color:var(--nuez);margin-top:-4px}
+.parte[hidden]{display:none}.parte em{grid-column:2;font-style:normal;font-size:.74rem;color:var(--nuez);margin-top:-4px}
 input[type=range]{width:100%;accent-color:var(--nogal)}
 #resumen{background:var(--nogal);color:var(--lino);border-radius:14px;padding:18px;margin-top:22px;font-size:.88rem;white-space:pre-line}
 #cotizar{display:block;text-align:center;margin-top:12px;background:var(--nogal);color:var(--lino);border-color:var(--nogal)}
@@ -102,6 +102,13 @@ section.t{padding:100px clamp(18px,7vw,110px)}
 #espacios{margin-top:20px}#espacios .op{font-size:1rem;padding:11px 22px}
 #medidas label{display:block}#detalle{font-size:.85rem;color:var(--nuez);margin-top:10px}.nota{font-size:.75rem;color:var(--nuez);margin-top:6px}
 @media(prefers-reduced-motion:reduce){.guia{animation:none}}
+#enviar{display:block;width:100%;margin-top:10px;color:var(--nogal);border-color:var(--nogal)}
+#envio .btn{background:var(--nogal);color:var(--lino);border-color:var(--nogal)}
+#envio{margin:auto;border:0;border-radius:18px;padding:22px;width:min(420px,92vw);background:var(--marfil);color:var(--nogal)}#envio::backdrop{background:#1a120ecc}
+#envio label{display:block;font-size:.85rem;margin:10px 0}#envio input:not([type=checkbox]),#envio textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 12px;border:1px solid var(--arena);border-radius:10px;font:inherit;background:#fff}
+#envio .si{display:flex;gap:8px;align-items:flex-start}
+body.solo>*:not(main):not(#disena){display:none!important}
+body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-index:99;height:100vh!important;width:100vw!important;border-radius:0;margin:0;aspect-ratio:auto}
 </style></head><body>
 <nav><span class="m">SANVÉ</span><div><a href="#porta">Obras</a><a href="#disena">Diseña tu espacio</a><a href="#proceso">Cómo trabajamos</a><a href="#julian">Julián</a></div></nav>
 <span class="aviso">Prototipo interno · fotos sin autorización de publicación</span>
@@ -144,11 +151,13 @@ section.t{padding:100px clamp(18px,7vw,110px)}
 <h3>3. Tus necesidades</h3><div class="ops" id="nec"></div>
 <h3>4. Herrajes y detalles</h3><div class="ops" id="herr"></div>
 <p id="detalle" aria-live="polite"></p><p id="nocabe"></p>
+<div id="b-nev"><h3>Tipo de nevera</h3><div class="ops" id="neveras"></div></div>
 <p class="nota">Opciones de ejemplo: la disponibilidad la confirma Julián. La nevera es solo para visualizar el conjunto.</p>
 <h3>5. Colores y acabados</h3><div id="partes"></div>
 </div>
 <div id="resumen"></div>
 <a class="btn" id="cotizar" target="_blank" rel="noopener">Cotizar este espacio por WhatsApp</a>
+<button class="btn" type="button" id="enviar">Enviar mi idea a Julián (prueba)</button>
 </div></div>
 </section>
 <section class="t" id="proceso"><span class="et">Cómo trabajamos</span><h2>Te acompañamos de la idea a la entrega</h2>
@@ -279,5 +288,28 @@ const cc=$('c-coc');
 
 window.listo3d=true;
 rg.setAnimationLoop(()=>{if(visibles.get(cg))galeria();if(visibles.get(cc))cocinar()});
+</script>
+<dialog id="envio">
+<form id="f-envio">
+<h3>Enviar mi idea a Julián</h3>
+<p class="nota">Prueba: no se envía nada, queda guardado solo en este navegador. Usa datos inventados.</p>
+<label>Nombre<input name="nombre" required maxlength="60"></label>
+<label>WhatsApp<input name="tel" required maxlength="20" inputmode="tel"></label>
+<label>Barrio o municipio<input name="zona" required maxlength="60"></label>
+<label>Comentario (opcional)<textarea name="nota" rows="2" maxlength="300"></textarea></label>
+<label class="si"><input type="checkbox" required> Autorizo el uso de mis datos para que Julián me contacte.</label>
+<div class="ops"><button class="btn">Enviar</button><button class="op" type="button" id="e-no">Cancelar</button></div>
+</form>
+<div id="e-ok" hidden><h3>Idea guardada</h3><p>Código <b id="e-cod"></b></p><a class="btn" id="e-ver">Ver como la recibe Julián</a> <button class="op" type="button" id="e-fin">Cerrar</button></div>
+</dialog>
+<script>
+(()=>{const $=i=>document.getElementById(i),d=$('envio'),f=$('f-envio');
+$('enviar').onclick=()=>{if(!window.IDEA)return;f.hidden=false;$('e-ok').hidden=true;d.showModal()};
+$('e-no').onclick=$('e-fin').onclick=()=>d.close();
+f.onsubmit=e=>{e.preventDefault();let l=[];try{l=JSON.parse(localStorage.getItem('sanve-envios'))||[]}catch(_){}
+ const cod='SV-'+String(101+l.length).padStart(4,'0');l.push({cod,fecha:Date.now(),...Object.fromEntries(new FormData(f)),idea:window.IDEA.leer()});
+ try{localStorage.setItem('sanve-envios',JSON.stringify(l))}catch(_){alert('Este navegador no permite guardar la prueba.');return}
+ f.reset();f.hidden=true;$('e-ok').hidden=false;$('e-cod').textContent=cod;$('e-ver').href='taller.html#ficha/'+cod};
+if(new URLSearchParams(location.search).has('solo'))document.body.classList.add('solo')})();
 </script>
 </body></html>

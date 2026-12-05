@@ -49,6 +49,28 @@ function casco(g,x,y,w,hh,d,m,fondo=interior){caja(g,w,.018,d,x,y,0,m);caja(g,w,
 function cuarto(w,hondo,muro){caja(escena,w+.9,.05,hondo+.1,-.45,-.05,-.1,SUELO);caja(escena,w+.9,2.8,.1,-.45,0,-.1,muro)}
 
 /* ---------- COCINA ---------- */
+/* ancho que ocupa cada tipo de nevera */
+const NEVERAS={'Congelador abajo':.75,'Congelador arriba':.7,'Nevecón dos puertas':.94,'Puertas francesas':.92,'Panelada (oculta)':.7};
+function nevera(x,W){const t=S.nev,oculta=t==='Panelada (oculta)',M=oculta?col('bajos'):col('nevera');
+ const claro=!oculta&&['Acero negro','Negro mate','Rojo vino'].includes(S.col.nevera),T=oculta?col('manija'):claro?acero:negro;
+ const x0=x+.02,w=W-.04,y0=.02,H=1.82,z=.6;
+ casco(escena,x0,y0,w,H,z,M,loza);
+ const comida=(px,py,an)=>{for(let i=0,p=px+.07;p<px+an-.05;p+=.11,i++)cil(escena,.035,.09+(i%3)*.045,p,py,.36,fijo(['#a4502c','#c79a3a','#5f6b3d','#e9e4da','#7f8f9c'][i%5],.6))};
+ const repisas=(px,an,ys)=>ys.forEach(py=>{caja(escena,an-.04,.012,.52,px+.02,py,.03,vidrio);comida(px,py+.012,an)});
+ const hoja=(px,py,an,al,lado,mx,my,mh)=>{const bx=lado<0?px:px+an,g=grupo(escena,bx,0,z),dx=lado<0?.003:-an+.003;caja(g,an-.006,al-.006,.045,dx,py+.003,0,M);if(!oculta||!tiene('presion'))caja(g,.02,mh,.025,mx-bx,my,.05,T);mover(g,'rotation','y',lado*1.45);return g};
+ const gaveta=(py,al)=>{const g=grupo(escena);caja(g,w-.006,al-.006,.045,x0+.003,py+.003,z,M);if(!oculta||!tiene('presion'))caja(g,w*.6,.022,.025,x0+w*.2,py+al-.08,z+.05,T);caja(g,w-.07,.015,.45,x0+.035,py+.06,z-.46,interior);[x0+.035,x0+w-.05].forEach(p=>caja(g,.015,al*.5,.45,p,py+.06,z-.46,loza));mover(g,'position','z',.38)};
+ const sep=py=>caja(escena,w,.03,z,x0,py,0,M);
+ if(t==='Nevecón dos puertas'){const a=w*.42,b=w-a,m=x0+a;caja(escena,.03,H,z,m-.015,y0,0,M);
+  repisas(x0,a,[.35,.65,.95,1.25,1.55]);repisas(m,b,[.4,.8,1.15,1.5]);
+  const g=hoja(x0,y0,a,H,-1,m-.06,.65,.8);caja(g,a*.62,.36,.008,a*.16,1.12,.046,negro);caja(g,a*.4,.04,.012,a*.27,1.16,.054,acero);
+  hoja(m,y0,b,H,1,m+.04,.65,.8)}
+ else if(t==='Puertas francesas'){const c=.66,m=x0+w/2;sep(c);repisas(x0,w,[.98,1.28,1.58]);
+  hoja(x0,c,w/2,y0+H-c,-1,m-.055,.9,.65);hoja(m,c,w/2,y0+H-c,1,m+.035,.9,.65);gaveta(y0,c-y0)}
+ else if(t==='Congelador arriba'){const c=1.28;sep(c);repisas(x0,w,[.35,.65,.95,1.56]);
+  hoja(x0,y0,w,c-y0,1,x0+.07,.7,.45);hoja(x0,c,w,y0+H-c,1,x0+.07,c+.08,.28)}
+ else{const c=.66;sep(c);repisas(x0,w,[.98,1.28,1.58]);
+  hoja(x0,c,w,y0+H-c,1,x0+.07,.95,oculta?.3:.6);gaveta(y0,c-y0)}
+ caja(escena,W,.28,.58,x,1.87,0,col('altos'))}
 const frenteB=.56;
 function cargaOllas(c,x,y,w,hh,z){for(let i=0;i<2;i++){const px=x+w*(.28+.44*i);cil(c,Math.min(w*.17,.14),hh*.45,px,y,z+.28,acero);cil(c,.018,.025,px,y+hh*.45,z+.28,negro)}}
 function cargaCubiertos(c,x,y,w,hh,z){if(tiene('cubertero')){for(let j=0;j<=5;j++)caja(c,.01,.045,.4,x+.05+j*(w-.11)/5,y,z+.04,mat('Tono roble'))}for(let j=0;j<5;j++)caja(c,.022,.012,.28,x+.08+j*(w-.11)/5,y,z+.09,acero)}
@@ -74,9 +96,9 @@ function alto(g,tipo,x,w){const A=col('altos');
  if(tiene('elevable'))elevable(g,x,1.45,w,.7,.34,A);else puerta(g,x,1.45,w,.7,.34,A,-1)}
 function repartir(ini,fin,pedidos){const out=[],fuera=[];let x=ini;for(const [t,w] of pedidos){if(x+w<=fin+.001){out.push([t,x,w]);x+=w}else fuera.push([t,w])}
  const libre=fin-x;if(libre>=.28){const n=Math.max(1,Math.round(libre/.6));for(let i=0;i<n;i++)out.push(['cajonera',x+i*libre/n,libre/n])}else if(libre>.001&&out.length)out[out.length-1][2]+=libre;return{out,fuera}}
-function cocina(){const L=S.forma==='En L',A=S.med.a,Bl=S.med.b,nevera=.75,torre=tiene('horno')?.62:0,desp=tiene('despensa')?.42:0,fin=A-nevera-torre-desp,hondo=L?Bl+.6:2.8;
+function cocina(){const L=S.forma==='En L',A=S.med.a,Bl=S.med.b,anev=NEVERAS[S.nev],torre=tiene('horno')?.62:0,desp=tiene('despensa')?.42:0,fin=A-anev-torre-desp,hondo=L?Bl+.6:2.8;
  caja(escena,A+.9,.05,hondo,-.1,-.05,-.1,SUELO);caja(escena,A+.9,2.7,.1,-.1,0,-.1,col('muro'));caja(escena,.1,2.7,hondo,-.1,0,0,col('muro'));
- const tirador=['Acero negro','Negro mate','Rojo vino'].includes(S.col.nevera)?acero:negro;caja(escena,nevera-.04,1.82,.62,A-nevera+.02,.02,0,col('nevera'));caja(escena,.02,.6,.025,A-nevera+.09,.95,.625,tirador);caja(escena,.02,.3,.025,A-nevera+.09,.3,.625,tirador);caja(escena,nevera-.04,.012,.005,A-nevera+.02,.66,.62,negro);caja(escena,nevera,.28,.58,A-nevera,1.87,0,col('altos'));
+ nevera(A-anev,anev);
  if(torre){const x=fin+desp;caja(escena,torre,2.13,.58,x,.02,0,col('bajos'));[.9,1.36].forEach(y=>{caja(escena,torre-.07,.4,.02,x+.035,y,.58,negro);caja(escena,torre-.2,.016,.025,x+.1,y+.34,.6,acero)})}
  const pa=[['sink',.8]];if(!L)pa.push(['estufa',.65]);if(tiene('ollas'))pa.push(['ollas',.8]);if(tiene('especias'))pa.push(['especias',.24]);
  const ra=repartir(L?.62:0,fin,pa);let fuera=ra.fuera,rb={out:[]};if(L){rb=repartir(0,Bl-.6,[['estufa',.65],...fuera]);fuera=rb.fuera}
@@ -185,7 +207,7 @@ const ESP={
   nec:{ollas:['Muchas ollas','Gavetas profundas'],platos:['Muchos platos','Platero a la vista'],horno:['Horneo seguido','Torre de horno'],vinos:['Guardo botellas','Cava en rejilla']},
   herr:{especias:['Condimentero','Extraíble de tres niveles'],despensa:['Despensa extraíble','Columna alta que sale completa'],esquinero:['Esquinero giratorio','Aprovecha la esquina de la L'],basura:['Basurera extraíble','Dos canecas bajo el lavaplatos'],cubertero:['Cubertero','Divisiones en el primer cajón'],elevable:['Puertas elevables','Muebles altos que abren hacia arriba'],escurridor:['Escurridor integrado','Bandeja bajo el platero'],luz:['Luz cálida','Bajo los muebles altos'],...COMUN},
   partes:[['bajos','Muebles bajos',MADERAS],['altos','Muebles altos',['Blanco','Lino mate','Arena','Tono roble','Tono nogal','Antracita','Verde salvia']],['meson','Mesón',['Claro tipo piedra','Gris piedra','Negro']],['pared','Salpicadero',['Claro tipo piedra','Lino mate','Arena','Verde salvia','Gris piedra']],['muro','Pintura',MUROS],['manija','Manijas',HERR],['nevera','Nevera',['Acero inoxidable','Acero negro','Negro mate','Blanco','Beige','Verde salvia','Azul niebla','Rojo vino']]],
-  col:{nevera:'Acero inoxidable',bajos:'Tono nogal',altos:'Lino mate',meson:'Claro tipo piedra',pared:'Claro tipo piedra',muro:'Blanco',manija:'Herraje negro'},ini:['ollas','luz','lento'],build:cocina},
+  col:{nevera:'Acero inoxidable',bajos:'Tono nogal',altos:'Lino mate',meson:'Claro tipo piedra',pared:'Claro tipo piedra',muro:'Blanco',manija:'Herraje negro'},ini:['ollas','luz','lento'],nev:'Congelador abajo',build:cocina},
  closet:{n:'Clóset',t:'Cuéntanos qué guardas',formas:['Corredizas','Batientes','Abierto'],med:{a:['Ancho',1.4,4,2.6],h:['Alto',2.2,2.7,2.4]},
   nec:{largo:['Vestidos y abrigos','Colgador de ropa larga'],camisas:['Muchas camisas','Doble colgador'],zapatos:['Muchos zapatos','Zapatera inclinada'],doblada:['Mucha ropa doblada','Entrepaños'],accesorios:['Joyas y accesorios','Cajones con divisiones'],maletas:['Guardo maletas','Maletero superior']},
   herr:{pantalon:['Pantalonero','Barras extraíbles'],abatible:['Colgador abatible','La ropa alta baja hacia ti'],cesto:['Cesto de ropa','Extraíble'],espejo:['Espejo en puerta','Espejo de cuerpo entero'],luz:['Luz interior','En cada módulo'],...COMUN},
@@ -207,7 +229,7 @@ const ESP={
   partes:[['mueble','Mueble',MADERAS],['meson','Mesón',['Claro tipo piedra','Gris piedra','Negro','Tono roble']],['pared','Pared',['Claro tipo piedra','Gris piedra','Lino mate','Verde salvia','Arena']],['textil','Toallas',['Arena','Blanco','Terracota','Verde salvia','Antracita']],['griferia','Grifería',HERR],['manija','Manijas',HERR]],
   col:{mueble:'Tono nogal',meson:'Claro tipo piedra',pared:'Claro tipo piedra',textil:'Arena',griferia:'Herraje negro',manija:'Herraje negro'},ini:['gabinete','flotante','luz','toallas'],build:bano}};
 const estados={};
-for(const k in ESP){const d=ESP[k],med={};for(const m in d.med)med[m]=d.med[m][3];estados[k]={forma:d.formas[0],med,nec:new Set(d.ini),col:{...d.col}}}
+for(const k in ESP){const d=ESP[k],med={};for(const m in d.med)med[m]=d.med[m][3];estados[k]={forma:d.formas[0],med,nec:new Set(d.ini),col:{...d.col},nev:d.nev}}
 let clave='cocina',vista=null,encuadre='';
 
 function construir(){if(escena){ec.remove(escena);escena.traverse(o=>o.geometry?.dispose())}escena=new THREE.Group();ec.add(escena);moviles=[];vista=E.build();
@@ -216,14 +238,17 @@ function construir(){if(escena){ec.remove(escena);escena.traverse(o=>o.geometry?
  $('nocabe').textContent=vista.falta.length?'Con estas medidas no cupo en el dibujo: '+vista.falta.join(', ')+'. Julián lo resuelve contigo.':'';resumen()}
 function resumen(){const med=Object.entries(E.med).filter(([,d])=>!d[4]||d[4](S)).map(([k,d])=>d[0].toLowerCase()+' '+S.med[k].toFixed(1)+' m').join(', ');
  const lista=o=>Object.keys(o).filter(k=>S.nec.has(k)).map(k=>'• '+o[k][0]+': '+o[k][1].toLowerCase()).join('\n')||'• Nada marcado';
- const t=`Mi idea de ${E.n.toLowerCase()}\n${S.forma}\nMedidas aproximadas: ${med}\n\nNecesidades:\n${lista(E.nec)}\n\nHerrajes y detalles:\n${lista(E.herr)}\n\nAcabados:\n${E.partes.map(([k,n])=>'• '+n+': '+S.col[k]).join('\n')}`;
+ const oculta=S.nev==='Panelada (oculta)';
+ const t=`Mi idea de ${E.n.toLowerCase()}\n${S.forma}\nMedidas aproximadas: ${med}\n\nNecesidades:\n${lista(E.nec)}\n\nHerrajes y detalles:\n${lista(E.herr)}${S.nev?'\n\nNevera: '+S.nev.toLowerCase():''}\n\nAcabados:\n${E.partes.map(([k,n])=>'• '+n+': '+(k==='nevera'&&oculta?'igual a los muebles bajos':S.col[k])).join('\n')}`;
  $('resumen').textContent=t;$('cotizar').href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Julián. Armé esta idea en la página de Sanvé y quiero cotizarla.\n\n'+t)}
 function boton(cont,txt,activo,fn,clase='op',detalle){const b=document.createElement('button');b.type='button';b.className=clase;if(clase==='op')b.textContent=txt;b.title=detalle||txt;b.setAttribute('aria-label',txt);b._a=activo;b.setAttribute('aria-pressed',activo());b.onclick=()=>{fn();pintar();construir()};cont.append(b);return b}
 function pintar(){document.querySelectorAll('.panel button,#espacios button').forEach(b=>b._a&&b.setAttribute('aria-pressed',b._a()));
- for(const k in E.med){const d=E.med[k];$('l-'+k).hidden=!!d[4]&&!d[4](S);$('v-'+k).textContent=S.med[k].toFixed(1)+' m'}E.partes.forEach(([k])=>$('n-'+k).textContent=S.col[k])}
+ for(const k in E.med){const d=E.med[k];$('l-'+k).hidden=!!d[4]&&!d[4](S);$('v-'+k).textContent=S.med[k].toFixed(1)+' m'}E.partes.forEach(([k])=>$('n-'+k).textContent=S.col[k]);
+ const n=$('n-nevera');if(n)n.parentElement.hidden=S.nev==='Panelada (oculta)'}
 const abre=v=>{abierto=v;$('abrir').textContent=v?'Cerrar todo':'Abrir y ver por dentro'};
 function elegir(k){clave=k;E=ESP[k];S=estados[k];abre(false);$('titulo').textContent=E.t;
- ['forma','medidas','nec','herr','partes'].forEach(i=>$(i).replaceChildren());$('detalle').textContent='';
+ ['forma','medidas','nec','herr','partes','neveras'].forEach(i=>$(i).replaceChildren());$('b-nev').hidden=!E.nev;
+ if(E.nev)Object.keys(NEVERAS).forEach(t=>boton($('neveras'),t,()=>S.nev===t,()=>S.nev=t));$('detalle').textContent='';
  E.formas.forEach(f=>boton($('forma'),f,()=>S.forma===f,()=>S.forma=f));
  for(const m in E.med){const d=E.med[m],l=document.createElement('label');l.id='l-'+m;l.innerHTML=`${d[0]}: <b id="v-${m}"></b><input type="range" min="${d[1]}" max="${d[2]}" step="0.1" value="${S.med[m]}">`;l.querySelector('input').oninput=e=>{S.med[m]=+e.target.value;pintar();construir()};$('medidas').append(l)}
  ['nec','herr'].forEach(g=>Object.entries(E[g]).forEach(([k,[n,det]])=>boton($(g),n,()=>S.nec.has(k),()=>{const on=!S.nec.has(k);on?S.nec.add(k):S.nec.delete(k);$('detalle').textContent=on?n+': '+det+'.':'';
@@ -234,7 +259,16 @@ function elegir(k){clave=k;E=ESP[k];S=estados[k];abre(false);$('titulo').textCon
 for(const k in ESP){const b=document.createElement('button');b.type='button';b.className='op';b.textContent=ESP[k].n;b._a=()=>clave===k;b.onclick=()=>{elegir(k);pintar()};$('espacios').append(b)}
 $('abrir').onclick=()=>abre(!abierto);
 elegir('cocina');
-function encuadrar(){const k=clave+JSON.stringify(S.med)+(clave==='cocina'?S.forma:'')+(clave==='bano'?[...S.nec]:'')+(cm.aspect<1);if(k===encuadre)return;encuadre=k;const v=vista,d=v.ancho*(cm.aspect<1?1.95:1.4)+.8;
+/* leer y cargar una idea: lo usan el envío de prueba y la maqueta del taller */
+window.IDEA={
+ leer:()=>({c:clave,espacio:E.n,forma:S.forma,med:{...S.med},nec:[...S.nec],col:{...S.col},nev:S.nev,texto:$('resumen').textContent}),
+ cargar(i){const d=ESP[i.c];if(!d)return;const s=estados[i.c];if(d.formas.includes(i.forma))s.forma=i.forma;
+  for(const m in d.med){const v=+(i.med||{})[m];if(v)s.med[m]=Math.min(d.med[m][2],Math.max(d.med[m][1],v))}
+  if(i.nec)s.nec=new Set(i.nec.filter(k=>d.nec[k]||d.herr[k]));d.partes.forEach(([k,,ops])=>{const v=(i.col||{})[k];if(ops.includes(v))s.col[k]=v});
+  if(d.nev&&NEVERAS[i.nev])s.nev=i.nev;elegir(i.c)}};
+const q=new URLSearchParams(location.search).get('idea');
+if(q)try{window.IDEA.cargar(JSON.parse(q))}catch(e){}
+function encuadrar(){const k=clave+JSON.stringify(S.med)+(clave==='cocina'?S.forma+S.nev:'')+(clave==='bano'?[...S.nec]:'')+(cm.aspect<1);if(k===encuadre)return;encuadre=k;const v=vista,d=v.ancho*(cm.aspect<1?1.95:1.4)+.8;
  ctr.minAzimuthAngle=v.lim[0];ctr.maxAzimuthAngle=v.lim[1];ctr.target.set(v.cx,v.cy,v.cz);cm.position.copy(ctr.target).add(V(Math.sin(v.az)*d,d*.28,Math.cos(v.az)*d))}
 return function(){if(!ajustar(rc,cm))return;encuadrar();
  /* con cierre lento el regreso frena suave; sin él cierra seco */
