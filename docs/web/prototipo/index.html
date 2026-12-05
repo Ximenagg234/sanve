@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sanvé · Prototipo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Tinos:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{--nogal:#2b211c;--noche:#17110e;--lino:#ede6db;--marfil:#fbf8f3;--nuez:#6b4a35;--roble:#8a6a4f;--arena:#b9ab98}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noche);color:var(--lino);font:300 16px/1.65 Jost,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Tinos,"Times New Roman",serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(2rem,5vw,3.4rem)}
+.et{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--arena)}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);background:rgb(23 17 14/.92)}
+nav .m{font-family:Tinos,serif;letter-spacing:.3em}
+nav a{color:var(--lino);text-decoration:none;font-size:.85rem;margin-left:22px}
+.aviso{position:fixed;left:10px;bottom:8px;z-index:30;font-size:.68rem;background:rgb(23 17 14/.8);padding:3px 10px;border-radius:20px;color:var(--arena);pointer-events:none}
+.btn{display:inline-block;font:400 .9rem Jost,sans-serif;letter-spacing:.08em;border:1px solid var(--lino);background:transparent;color:var(--lino);padding:13px 28px;border-radius:40px;cursor:pointer;text-decoration:none}
+.btn.lleno{background:var(--lino);color:var(--nogal)}
+#entrada{height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 35%,#4a362a,var(--noche) 70%)}
+#entrada svg{width:min(230px,55vw);animation:aparece 1.6s ease both}
+#entrada h1{font-size:clamp(2.2rem,7vw,4.6rem);margin:26px 0 12px;animation:aparece 1.6s .3s ease both}
+#entrada .btn{margin-top:28px;animation:aparece 1.6s .6s ease both}
+@keyframes aparece{from{opacity:0;transform:translateY(24px)}}
+#galeria{height:620vh;position:relative}
+.pegado{position:sticky;top:0;height:100svh;overflow:hidden}
+#c-gal{display:block;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+.rotulo{position:absolute;left:clamp(16px,4vw,48px);bottom:46px;pointer-events:none;text-shadow:0 2px 18px #000}
+.rotulo h3{font-size:clamp(1.5rem,4vw,2.4rem)}
+.avance{position:absolute;right:20px;top:25%;bottom:25%;width:1px;background:rgb(237 230 219/.2)}
+.avance i{position:absolute;left:-1px;top:0;width:3px;background:var(--lino);height:0}
+.ver{position:absolute;right:clamp(16px,4vw,48px);bottom:46px}
+#ficha{position:fixed;inset:0;z-index:40;background:rgb(15 11 9/.94);display:none;overflow:auto;padding:70px clamp(16px,5vw,70px) 40px}
+#ficha.abierta{display:block;animation:aparece .5s ease}
+#ficha .cuerpo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;max-width:1100px;margin:auto;align-items:center}
+#ficha img{width:100%;max-height:75vh;object-fit:contain;border-radius:6px}
+.minis{display:flex;gap:10px;margin-top:10px}.minis img{width:74px!important;height:74px;object-fit:cover!important;cursor:pointer;border:1px solid var(--roble)}
+dl{margin:20px 0 26px}dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #4b3b30;padding:10px 0}dt{color:var(--arena)}
+#cerrar{position:absolute;top:18px;right:24px}
+#lista{display:none;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:90px 4vw}
+#lista figure{cursor:pointer}#lista img{width:100%;height:320px;object-fit:cover;border-radius:8px}
+#lista{background:var(--noche);padding-top:30px}
+#disena{background:var(--lino);color:var(--nogal);padding:90px clamp(14px,3vw,40px) 60px}
+#disena .et{color:var(--nuez)}
+.taller{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:22px;margin-top:24px;align-items:start}
+.visor{position:sticky;top:60px;height:min(72svh,680px);border-radius:18px;overflow:hidden;background:#d8cebf}
+#c-coc{display:block;width:100%;height:100%;cursor:grab}
+.visor .btn{position:absolute;right:14px;bottom:14px;background:var(--nogal);border-color:var(--nogal);padding:9px 18px}
+.visor small{position:absolute;left:14px;top:10px;color:var(--nuez)}
+.panel{background:var(--marfil);border-radius:18px;padding:22px}
+.panel h3{font-size:1.25rem;margin:20px 0 8px}.panel h3:first-child{margin-top:0}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{font:400 .85rem Jost,sans-serif;border:1px solid var(--arena);background:transparent;color:var(--nogal);border-radius:30px;padding:8px 15px;cursor:pointer}
+.op[aria-pressed=true]{background:var(--nogal);border-color:var(--nogal);color:var(--lino)}
+.col{width:38px;height:38px;border-radius:50%;border:1px solid var(--arena);cursor:pointer}
+.col[aria-pressed=true]{outline:2px solid var(--nogal);outline-offset:3px}
+.parte{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-bottom:12px;font-size:.9rem}
+.parte em{grid-column:2;font-style:normal;font-size:.74rem;color:var(--nuez);margin-top:-4px}
+input[type=range]{width:100%;accent-color:var(--nogal)}
+#resumen{background:var(--nogal);color:var(--lino);border-radius:14px;padding:18px;margin-top:22px;font-size:.88rem;white-space:pre-line}
+#cotizar{display:block;text-align:center;margin-top:12px;background:var(--nogal);color:var(--lino);border-color:var(--nogal)}
+#nocabe{color:#8e3b27;font-size:.85rem;margin-top:8px}
+section.t{padding:100px clamp(18px,7vw,110px)}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:#4b3b30;margin-top:40px}
+.pasos div{background:var(--noche);padding:30px 26px;transition:background .3s}.pasos div:hover{background:var(--nogal)}
+.pasos b{font:400 2.4rem Tinos,serif;color:var(--roble)}.pasos h3{font-size:1.4rem;margin:8px 0}
+.valor{margin-top:36px;font:400 1.5rem Tinos,serif}
+#julian{background:var(--nogal);text-align:center}#julian p{max-width:620px;margin:20px auto 30px}
+@media(max-width:860px){.taller,#ficha .cuerpo{grid-template-columns:1fr}.visor{height:46svh;top:52px;z-index:5}nav a{margin-left:12px;font-size:.75rem}nav .m{display:none}nav div{margin:auto}.ver{top:62px;bottom:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#entrada *{animation:none!important}}
+#porta{background:var(--noche);scroll-margin-top:52px;display:flex;justify-content:center;padding:70px 10px 0}
+.tabs{display:flex;border:1px solid #4b3b30;border-radius:40px;padding:4px}
+.tabs button{font:400 .82rem Jost,sans-serif;background:none;border:0;color:var(--arena);padding:8px 18px;border-radius:30px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--lino);color:var(--nogal)}
+#carrusel{display:none;text-align:center;padding:20px 0 70px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#4a362a,var(--noche) 62%)}
+[data-vista=carrusel] #carrusel{display:block}
+[data-vista=recorrido] #galeria{display:block}
+[data-vista=lista] #lista{display:grid}
+#carrusel .filtros{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 10px 0}
+#carrusel .op{color:var(--lino);border-color:#5a483b}#carrusel .op[aria-pressed=true]{background:var(--lino);color:var(--nogal)}
+.escenario{position:relative;height:min(47svh,520px);min-height:300px;margin-top:20px;perspective:1300px;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-4px}
+.escenario:active{cursor:grabbing}
+.carta{position:absolute;left:50%;top:48%;height:88%;aspect-ratio:3/4;max-width:70vw;padding:9px;background:linear-gradient(135deg,#6b4a35,#2b1b12 55%,#5a3f2e);border-radius:6px;box-shadow:0 30px 60px #000a;-webkit-box-reflect:below 6px linear-gradient(transparent 76%,rgb(0 0 0/.25))}
+.carta img{width:100%;height:100%;object-fit:cover;border-radius:2px;pointer-events:none}
+.guia{position:absolute;z-index:200;left:50%;bottom:11%;translate:-50% 0;display:flex;gap:14px;align-items:center;white-space:nowrap;background:rgb(23 17 14/.88);border:1px solid var(--arena);border-radius:40px;padding:11px 22px;font-size:.9rem;pointer-events:none;transition:opacity .5s;animation:vaiven 1.7s ease-in-out infinite}
+.guia i{font-style:normal}.guia.fuera{opacity:0}
+@keyframes vaiven{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
+.control{display:flex;justify-content:center;align-items:center;gap:20px;margin:22px 10px 16px}.control>div{min-width:min(300px,56vw)}.control h3{font-size:1.6rem}
+.flecha{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--lino);background:none;color:var(--lino);font-size:1.8rem;cursor:pointer}.flecha:disabled{opacity:.25;cursor:default}
+.tira{display:flex;gap:8px;justify-content:safe center;overflow-x:auto;padding:24px 16px 0}
+.tira button{flex:none;width:56px;height:56px;padding:0;border:1px solid transparent;background:none;border-radius:6px;overflow:hidden;opacity:.45;cursor:pointer}.tira button[aria-current=true]{opacity:1;border-color:var(--lino)}.tira img{width:100%;height:100%;object-fit:cover}
+#galeria{display:none}
+#espacios{margin-top:20px}#espacios .op{font-size:1rem;padding:11px 22px}
+#medidas label{display:block}#detalle{font-size:.85rem;color:var(--nuez);margin-top:10px}.nota{font-size:.75rem;color:var(--nuez);margin-top:6px}
+@media(prefers-reduced-motion:reduce){.guia{animation:none}}
+</style></head><body>
+<nav><span class="m">SANVÉ</span><div><a href="#porta">Obras</a><a href="#disena">Diseña tu espacio</a><a href="#proceso">Cómo trabajamos</a><a href="#julian">Julián</a></div></nav>
+<span class="aviso">Prototipo interno · fotos sin autorización de publicación</span>
+
+<header id="entrada">
+<svg viewBox="0 0 200 200" fill="#ede6db" role="img" aria-label="Sanvé, interiores a tu medida"><circle cx="100" cy="100" r="96" fill="none" stroke="#ede6db" stroke-width="2"/><circle cx="100" cy="100" r="58" fill="none" stroke="#ede6db"/><g font-family="Tinos,serif"><path id="ar" d="M30 100A70 70 0 0 1 170 100" fill="none"/><text font-size="21" letter-spacing="5"><textPath href="#ar" startOffset="50%" text-anchor="middle">SANVÉ</textPath></text><path id="ab" d="M17 100A83 83 0 0 0 183 100" fill="none"/><text font-size="11" letter-spacing="2"><textPath href="#ab" startOffset="50%" text-anchor="middle">INTERIORES A TU MEDIDA</textPath></text><text x="100" y="125" font-size="72" text-anchor="middle">S</text></g><circle cx="23" cy="100" r="2.5"/><circle cx="177" cy="100" r="2.5"/></svg>
+<h1>Se ve antes.<br>Se vive después.</h1>
+<a class="btn" href="#porta">Ver las obras</a>
+</header>
+
+<main>
+<div id="porta"><div class="tabs" role="group" aria-label="Forma de ver las obras"><button data-v="carrusel">Deslizar</button><button data-v="recorrido">Recorrido 3D</button><button data-v="lista">Lista</button></div></div>
+<section id="carrusel" aria-label="Portafolio">
+<span class="et">Portafolio</span><h2>Obras de Julián</h2>
+<div class="filtros" id="filtros"></div>
+<div class="escenario" id="escenario" tabindex="0" aria-roledescription="carrusel">
+<div class="guia" id="guia"><i>&#8592;</i><span>Desliza para ver más</span><i>&#8594;</i></div></div>
+<div class="control"><button class="flecha" id="ant" aria-label="Obra anterior">&#8249;</button><div><h3 id="k-nombre"></h3><span class="et" id="k-tipo"></span></div><button class="flecha" id="sig" aria-label="Obra siguiente">&#8250;</button></div>
+<button class="btn" id="k-ver">Ver esta obra</button>
+<div class="tira" id="tira"></div>
+</section>
+<section id="galeria">
+<div class="pegado"><canvas id="c-gal"></canvas>
+<div class="rotulo"><span class="et" id="r-tipo">El recorrido</span><h3 id="r-nombre">Desliza para avanzar</h3><span class="et">Toca una obra para verla</span></div>
+<div class="avance"><i id="barra"></i></div>
+</div>
+</section>
+<div id="lista"></div>
+
+<section id="disena">
+<span class="et">Diseña tu espacio</span><h2 id="titulo">Cuéntanos cómo cocinas</h2>
+<p>Elige un espacio, marca lo que necesitas y mira cómo cambia. Es una idea orientativa: el diseño con medidas reales lo hace Julián.</p>
+<div class="ops" id="espacios"></div>
+<div class="taller">
+<div class="visor"><canvas id="c-coc"></canvas><small>Arrastra para girar</small><button class="btn" id="abrir">Abrir y ver por dentro</button></div>
+<div>
+<div class="panel">
+<h3>1. Tipo</h3><div class="ops" id="forma"></div>
+<h3>2. Medidas aproximadas</h3><div id="medidas"></div>
+<h3>3. Tus necesidades</h3><div class="ops" id="nec"></div>
+<h3>4. Herrajes y detalles</h3><div class="ops" id="herr"></div>
+<p id="detalle" aria-live="polite"></p><p id="nocabe"></p>
+<p class="nota">Opciones de ejemplo: la disponibilidad la confirma Julián.</p>
+<h3>5. Colores y acabados</h3><div id="partes"></div>
+</div>
+<div id="resumen"></div>
+<a class="btn" id="cotizar" target="_blank" rel="noopener">Cotizar este espacio por WhatsApp</a>
+</div></div>
+</section>
+<section class="t" id="proceso"><span class="et">Cómo trabajamos</span><h2>Te acompañamos de la idea a la entrega</h2>
+<div class="pasos">
+<div><b>01</b><h3>Conversamos</h3>Nos cuentas qué espacio quieres transformar y cómo lo usas.</div>
+<div><b>02</b><h3>Visita y medidas</h3>Conocemos el espacio y tomamos las medidas reales.</div>
+<div><b>03</b><h3>Lo ves en render</h3>Tu diseño con medidas reales, antes de construirlo.</div>
+<div><b>04</b><h3>Cotización a tu medida</h3>Materiales y valor, definidos para tu proyecto.</div>
+<div><b>05</b><h3>Fabricación e instalación</h3>Te mantenemos al tanto del avance.</div>
+<div><b>06</b><h3>Entrega</h3>Revisamos contigo cada detalle.</div>
+</div><p class="valor">Visita y render: $20.000 por ambos, abonables al total de tu proyecto.</p></section>
+
+<section class="t" id="julian"><span class="et">Quién está detrás</span><h2>Julián Sánchez</h2>
+<p>Empecé renovando mi propia casa y llevo cinco años en el oficio. Me mueve ver cómo cambia un espacio, del antes al después.</p>
+<a class="btn lleno" target="_blank" rel="noopener" href="https://wa.me/573205827678?text=Hola%2C%20Juli%C3%A1n.%20Vi%20la%20p%C3%A1gina%20de%20Sanv%C3%A9%20y%20quiero%20cotizar%20un%20espacio.">Escribir por WhatsApp</a>
+<p>@sanve.interiores · Cali, Yumbo y alrededores</p></section>
+</main>
+
+<div id="ficha" role="dialog" aria-modal="true"><button class="btn" id="cerrar">Cerrar</button><div class="cuerpo"><div><img id="f-img" alt=""><div class="minis" id="f-minis"></div></div><div><span class="et" id="f-tipo"></span><h2 id="f-nombre"></h2><dl><div><dt>Materiales</dt><dd>Por confirmar</dd></div><div><dt>Zona</dt><dd>Por confirmar</dd></div><div><dt>Render</dt><dd>Pendiente</dd></div></dl><a class="btn lleno" id="f-wa" target="_blank" rel="noopener">Quiero algo así</a></div></div></div>
+
+<script src="fotos.js"></script><script src="config.js"></script>
+<script>
+/* Ficha y lista: funcionan aunque el 3D no cargue */
+window.OBRAS=[
+ {n:'Cocina roble claro',t:'Cocina',f:['3124','3129']},
+ {n:'Cocina antracita',t:'Cocina',f:['7334','7338']},
+ {n:'Clóset con luz',t:'Clóset',f:['4932','4934']},
+ {n:'Baño claro',t:'Baño',f:['3357','3354']},
+ {n:'Mueble de TV con listones',t:'Sala',f:['9538']},
+ {n:'Cocina gris en zigzag',t:'Cocina',f:['6470']},
+ {n:'Baño con ducha',t:'Baño',f:['1023']}];
+const $=id=>document.getElementById(id);
+window.abrirFicha=o=>{$('f-img').src=FOTOS[o.f[0]];$('f-img').alt=o.n;$('f-nombre').textContent=o.n;$('f-tipo').textContent=o.t;
+ $('f-minis').replaceChildren(...o.f.map(k=>{const i=new Image();i.src=FOTOS[k];i.onclick=()=>$('f-img').src=i.src;return i}));
+ $('f-wa').href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Julián. Vi "'+o.n+'" en la página de Sanvé y quiero algo así.');
+ $('ficha').classList.add('abierta');document.body.style.overflow='hidden'};
+const cerrar=()=>{$('ficha').classList.remove('abierta');document.body.style.overflow=''};
+$('cerrar').onclick=cerrar;addEventListener('keydown',e=>e.key==='Escape'&&cerrar());
+OBRAS.forEach(o=>{const f=document.createElement('figure');f.tabIndex=0;f.innerHTML=`<img src="${FOTOS[o.f[0]]}" alt="${o.n}"><figcaption>${o.n}</figcaption>`;f.onclick=()=>abrirFicha(o);f.onkeydown=e=>e.key==='Enter'&&abrirFicha(o);$('lista').append(f)});
+const vista=v=>{document.body.dataset.vista=v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{vista(b.dataset.v);$('porta').scrollIntoView()});vista('carrusel');
+/* carrusel */
+let lista=OBRAS,pos=0,arrastre=null,movido=0;
+const esc=$('escenario'),usado=()=>$('guia').classList.add('fuera');
+function pinta(suelto=true){const p=pos;[...esc.querySelectorAll('.carta')].forEach((c,i)=>{const d=i-p,a=Math.abs(d),s=Math.sign(d),m=Math.min(a,1);
+ c.style.transition=suelto?'transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s':'none';
+ c.style.transform=`translate(-50%,-50%) translateX(${s*(m*74+Math.max(0,a-1)*42)}%) translateZ(${-m*190-Math.max(0,a-1)*110}px) rotateY(${-s*m*38}deg)`;
+ c.style.opacity=a>2.6?0:1;c.style.pointerEvents=a>2.6?'none':'auto';c.style.zIndex=100-Math.round(a*10);c.style.filter=`brightness(${1-Math.min(a,2)*.3})`});
+ const i=Math.round(p),o=lista[i];$('k-nombre').textContent=o.n;$('k-tipo').textContent=o.t+' · '+(i+1)+' de '+lista.length;$('ant').disabled=i===0;$('sig').disabled=i===lista.length-1;
+ [...$('tira').children].forEach((b,j)=>b.setAttribute('aria-current',j===i))}
+const ir=i=>{pos=Math.max(0,Math.min(lista.length-1,Math.round(i)));pinta()};
+function armar(tipo){lista=tipo==='Todas'?OBRAS:OBRAS.filter(o=>o.t===tipo);esc.querySelectorAll('.carta').forEach(c=>c.remove());$('tira').replaceChildren();
+ lista.forEach((o,i)=>{const c=document.createElement('div');c.className='carta';c.innerHTML=`<img src="${FOTOS[o.f[0]]}" alt="${o.n}" draggable="false">`;c.onclick=()=>{if(movido>8)return;usado();i===pos?abrirFicha(o):ir(i)};esc.append(c);
+  const b=document.createElement('button');b.setAttribute('aria-label',o.n);b.innerHTML=`<img src="${FOTOS[o.f[0]]}" alt="">`;b.onclick=()=>{usado();ir(i)};$('tira').append(b)});
+ pos=tipo==='Todas'?1:0;pinta();document.querySelectorAll('#filtros button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===tipo))}
+['Todas',...new Set(OBRAS.map(o=>o.t))].forEach(t=>{const b=document.createElement('button');b.className='op';b.textContent=t;b.onclick=()=>armar(t);$('filtros').append(b)});
+esc.onpointerdown=e=>{arrastre={x:e.clientX,p:pos};movido=0};
+addEventListener('pointermove',e=>{if(!arrastre)return;const dx=e.clientX-arrastre.x;movido=Math.abs(dx);if(movido>8){usado();pos=Math.max(-.3,Math.min(lista.length-.7,arrastre.p-dx/(esc.clientWidth*.32)));pinta(false)}});
+const soltar=e=>{if(!arrastre)return;const dx=e.clientX-arrastre.x,ini=arrastre.p;arrastre=null;if(movido>8){let n=Math.round(pos);if(n===ini&&Math.abs(dx)>40)n=ini-Math.sign(dx);ir(n)}};
+addEventListener('pointerup',soltar);addEventListener('pointercancel',()=>{arrastre=null;ir(pos)});
+let rueda=0;esc.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();if(Date.now()-rueda>350&&Math.abs(e.deltaX)>12){rueda=Date.now();usado();ir(pos+Math.sign(e.deltaX))}},{passive:false});
+esc.onkeydown=e=>{if(e.key==='ArrowRight'){usado();ir(pos+1)}if(e.key==='ArrowLeft'){usado();ir(pos-1)}if(e.key==='Enter')abrirFicha(lista[pos])};
+$('ant').onclick=()=>{usado();ir(pos-1)};$('sig').onclick=()=>{usado();ir(pos+1)};$('k-ver').onclick=()=>abrirFicha(lista[pos]);
+armar('Todas');
+setTimeout(()=>{if(!window.listo3d)$('nocabe').textContent='El 3D no cargó. Revisa la conexión a internet.'},12000);
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const $=id=>document.getElementById(id);
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+function veta(base,oscuro){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,512,512);
+ let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<170;i++){g.strokeStyle=oscuro;g.globalAlpha=.05+r()*.28;g.lineWidth=.5+r()*2.5;let x=r()*512;g.beginPath();g.moveTo(x,0);for(let y=0;y<=512;y+=64){x+=(r()-.5)*9;g.lineTo(x,y)}g.stroke()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+
+function motor(canvas,opc){const r=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio,1.7));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=opc||1;return r}
+function ajustar(r,cam){const c=r.domElement,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return false;const s=r.getSize(new THREE.Vector2());if(s.x!==w||s.y!==h){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}return true}
+const visibles=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>visibles.set(e.target,e.isIntersecting)));
+
+/* ---------- GALERÍA ---------- */
+const cg=$('c-gal'),rg=motor(cg,1.05),eg=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,60);
+io.observe(cg);eg.background=new THREE.Color('#120d0a');eg.fog=new THREE.Fog('#120d0a',6,19);
+const PASO=4.2,LARGO=OBRAS.length*PASO+10;
+const madera=veta('#5a3f2e','#1d120b');
+const piso=new THREE.Mesh(new THREE.PlaneGeometry(9,LARGO),new THREE.MeshStandardMaterial({color:'#231913',roughness:.35,metalness:.25,map:veta('#8a6a4f','#2b1b10')}));
+piso.material.map.repeat.set(5,14);piso.rotation.x=-Math.PI/2;piso.position.z=-LARGO/2+6;eg.add(piso);
+const nList=Math.ceil(LARGO/.2),listones=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,3.8,.09),new THREE.MeshStandardMaterial({map:madera,roughness:.6}),nList*2),m4=new THREE.Matrix4();
+for(let i=0;i<nList;i++)[-1,1].forEach((s,j)=>{m4.setPosition(s*3.3,1.9,6-i*.2);listones.setMatrixAt(i*2+j,m4)});eg.add(listones);
+const luzM=new THREE.MeshBasicMaterial({color:'#ffd9a8'});
+[-3.15,3.15].forEach(x=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.03,.03,LARGO),luzM);l.position.set(x,.04,-LARGO/2+6);eg.add(l)});
+eg.add(new THREE.HemisphereLight('#ffe8cf','#1a100a',.9));
+const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),d=g.createRadialGradient(128,128,0,128,128,128);d.addColorStop(0,'rgba(255,210,155,.55)');d.addColorStop(1,'rgba(255,210,155,0)');g.fillStyle=d;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})();
+const brillo=new THREE.MeshBasicMaterial({map:halo,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+const cuadros=[];
+OBRAS.forEach((o,i)=>{const lado=i%2?1:-1,g=new THREE.Group();g.position.set(lado*1.55,1.55,-i*PASO-1);g.rotation.y=-lado*.42;eg.add(g);
+ const img=new Image();img.onload=()=>{const t=new THREE.Texture(img);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;t.anisotropy=8;
+  const as=img.width/img.height,h=as>1?1.45:2.15,w=h*as;
+  const marco=new THREE.Mesh(new THREE.BoxGeometry(w+.14,h+.14,.09),new THREE.MeshStandardMaterial({map:madera,roughness:.4,metalness:.2}));
+  const foto=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false,fog:true}));foto.position.z=.052;foto.userData.obra=o;
+  const a=new THREE.Mesh(new THREE.PlaneGeometry(w*2.1,h*1.9),brillo);a.position.z=-.1;
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(w*1.3,1),brillo);s.rotation.x=-Math.PI/2;s.position.set(0,-1.54,.5);
+  const ref=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:.09,depthWrite:false}));ref.scale.y=-1;ref.position.set(0,-3.09,.05);ref.renderOrder=2;
+  const barraL=new THREE.Mesh(new THREE.BoxGeometry(w*.6,.025,.12),luzM);barraL.position.set(0,h/2+.17,.1);
+  g.add(a,marco,foto,s,ref,barraL);piso.material.transparent=true;piso.material.opacity=.86;cuadros.push(foto)};
+ img.src=FOTOS[o.f[0]]});
+let avance=0,suave=0,mx=0,my=0,actual=-1;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const rayo=new THREE.Raycaster();
+cg.addEventListener('click',e=>{const b=cg.getBoundingClientRect();rayo.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),cam);const h=rayo.intersectObjects(cuadros)[0];if(h)abrirFicha(h.object.userData.obra)});
+function galeria(){if(!ajustar(rg,cam))return;const s=$('galeria');avance=Math.min(1,Math.max(0,-s.getBoundingClientRect().top/(s.offsetHeight-innerHeight)));
+ suave+=(avance-suave)*(quieto?1:.07);const n=OBRAS.length,f=suave*(n-.35)-.35,i=Math.min(n-1,Math.max(0,Math.round(f))),lado=i%2?1:-1;
+ const angosto=cam.aspect<.9,cerca=Math.max(0,1-Math.abs(f-i)*2),k=cerca*cerca*(3-2*cerca);
+ const z=-f*PASO-1+(angosto?4.8:3.5);
+ cam.position.set(lado*k*(angosto?.85:.25)+(quieto?0:mx*.25),1.6-(quieto?0:my*.15),z);
+ cam.lookAt(lado*k*(angosto?1.55:.9),1.5,z-(angosto?4.5:3.4));
+ if(i!==actual){actual=i;$('r-nombre').textContent=OBRAS[i].n;$('r-tipo').textContent=OBRAS[i].t+' · '+(i+1)+' de '+n}
+ $('barra').style.height=suave*100+'%';rg.render(eg,cam)}
+
+const cocinar=CONFIG({THREE,OrbitControls,RoomEnvironment,motor,ajustar,veta,io});
+const cc=$('c-coc');
+
+window.listo3d=true;
+rg.setAnimationLoop(()=>{if(visibles.get(cg))galeria();if(visibles.get(cc))cocinar()});
+</script>
+</body></html>
