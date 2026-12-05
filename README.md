@@ -4,7 +4,9 @@ Marca, y más adelante página web y portal de gestión. Repositorio privado: co
 
 ## Estado
 - Marca: aprobada.
-- Web y portal: sin iniciar. Ver [docs/siguientes-pasos.md](docs/siguientes-pasos.md).
+- Web: plan aprobado, diseño por definir. Ver [docs/web/plan.md](docs/web/plan.md) e [inspiración](docs/web/inspiracion.md).
+- Fotos de obras: [docs/fotos/obras/](docs/fotos/obras/). Autorización de clientes pendiente.
+- Portal: sin iniciar. Ver [docs/siguientes-pasos.md](docs/siguientes-pasos.md).
 
 ## Contenido
 | Ruta | Qué es |
