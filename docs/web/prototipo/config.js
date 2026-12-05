@@ -13,7 +13,7 @@ const ctr=new OrbitControls(cm,cc);ctr.enableDamping=true;ctr.enablePan=false;ct
 const ACABADOS={
  'Tono nogal':{t:veta('#5e4030','#1f1009')},'Tono roble':{t:veta('#b89a76','#6e5036')},'Tono roble gris':{t:veta('#a39a8c','#5c544a')},
  'Lino mate':{c:'#d9cfc0'},'Blanco':{c:'#eeebe5'},'Antracita':{c:'#3a3a3b'},'Verde salvia':{c:'#9aa58c'},'Arena':{c:'#b9ab98'},'Terracota':{c:'#a9674a'},'Azul niebla':{c:'#7f8f9c'},
- 'Claro tipo piedra':{c:'#e6e1d8',r:.25},'Gris piedra':{c:'#8d8a86',r:.3},'Negro':{c:'#1d1c1b',r:.25},'Herraje negro':{c:'#161514',r:.4},'Metálico':{c:'#c9c7c2',r:.25,m:1}};
+ 'Claro tipo piedra':{c:'#e6e1d8',r:.25},'Gris piedra':{c:'#8d8a86',r:.3},'Negro':{c:'#1d1c1b',r:.25},'Acero inoxidable':{c:'#c2c2c0',r:.28,m:.9},'Acero negro':{c:'#55565a',r:.3,m:.85},'Negro mate':{c:'#242424',r:.7},'Beige':{c:'#d8c7a8',r:.35},'Rojo vino':{c:'#6e2a2c',r:.3},'Herraje negro':{c:'#161514',r:.4},'Metálico':{c:'#c9c7c2',r:.25,m:1}};
 const MADERAS=['Tono nogal','Tono roble','Tono roble gris','Antracita','Verde salvia','Lino mate','Blanco'];
 const MUROS=['Lino mate','Blanco','Arena','Verde salvia','Terracota','Azul niebla'];
 const HERR=['Herraje negro','Metálico'];
@@ -76,7 +76,7 @@ function repartir(ini,fin,pedidos){const out=[],fuera=[];let x=ini;for(const [t,
  const libre=fin-x;if(libre>=.28){const n=Math.max(1,Math.round(libre/.6));for(let i=0;i<n;i++)out.push(['cajonera',x+i*libre/n,libre/n])}else if(libre>.001&&out.length)out[out.length-1][2]+=libre;return{out,fuera}}
 function cocina(){const L=S.forma==='En L',A=S.med.a,Bl=S.med.b,nevera=.75,torre=tiene('horno')?.62:0,desp=tiene('despensa')?.42:0,fin=A-nevera-torre-desp,hondo=L?Bl+.6:2.8;
  caja(escena,A+.9,.05,hondo,-.1,-.05,-.1,SUELO);caja(escena,A+.9,2.7,.1,-.1,0,-.1,col('muro'));caja(escena,.1,2.7,hondo,-.1,0,0,col('muro'));
- caja(escena,nevera-.04,1.82,.62,A-nevera+.02,.02,0,acero);caja(escena,.02,.6,.025,A-nevera+.09,.95,.625,negro);caja(escena,nevera-.04,.012,.005,A-nevera+.02,.66,.62,negro);caja(escena,nevera,.28,.58,A-nevera,1.87,0,col('altos'));
+ const tirador=['Acero negro','Negro mate','Rojo vino'].includes(S.col.nevera)?acero:negro;caja(escena,nevera-.04,1.82,.62,A-nevera+.02,.02,0,col('nevera'));caja(escena,.02,.6,.025,A-nevera+.09,.95,.625,tirador);caja(escena,.02,.3,.025,A-nevera+.09,.3,.625,tirador);caja(escena,nevera-.04,.012,.005,A-nevera+.02,.66,.62,negro);caja(escena,nevera,.28,.58,A-nevera,1.87,0,col('altos'));
  if(torre){const x=fin+desp;caja(escena,torre,2.13,.58,x,.02,0,col('bajos'));[.9,1.36].forEach(y=>{caja(escena,torre-.07,.4,.02,x+.035,y,.58,negro);caja(escena,torre-.2,.016,.025,x+.1,y+.34,.6,acero)})}
  const pa=[['sink',.8]];if(!L)pa.push(['estufa',.65]);if(tiene('ollas'))pa.push(['ollas',.8]);if(tiene('especias'))pa.push(['especias',.24]);
  const ra=repartir(L?.62:0,fin,pa);let fuera=ra.fuera,rb={out:[]};if(L){rb=repartir(0,Bl-.6,[['estufa',.65],...fuera]);fuera=rb.fuera}
@@ -184,8 +184,8 @@ const ESP={
  cocina:{n:'Cocina',t:'Cuéntanos cómo cocinas',formas:['En L','Lineal'],med:{a:['Pared principal',2.4,4.6,3.6],b:['Pared lateral',1.8,3.2,2.4,s=>s.forma==='En L']},
   nec:{ollas:['Muchas ollas','Gavetas profundas'],platos:['Muchos platos','Platero a la vista'],horno:['Horneo seguido','Torre de horno'],vinos:['Guardo botellas','Cava en rejilla']},
   herr:{especias:['Condimentero','Extraíble de tres niveles'],despensa:['Despensa extraíble','Columna alta que sale completa'],esquinero:['Esquinero giratorio','Aprovecha la esquina de la L'],basura:['Basurera extraíble','Dos canecas bajo el lavaplatos'],cubertero:['Cubertero','Divisiones en el primer cajón'],elevable:['Puertas elevables','Muebles altos que abren hacia arriba'],escurridor:['Escurridor integrado','Bandeja bajo el platero'],luz:['Luz cálida','Bajo los muebles altos'],...COMUN},
-  partes:[['bajos','Muebles bajos',MADERAS],['altos','Muebles altos',['Blanco','Lino mate','Arena','Tono roble','Tono nogal','Antracita','Verde salvia']],['meson','Mesón',['Claro tipo piedra','Gris piedra','Negro']],['pared','Salpicadero',['Claro tipo piedra','Lino mate','Arena','Verde salvia','Gris piedra']],['muro','Pintura',MUROS],['manija','Manijas',HERR]],
-  col:{bajos:'Tono nogal',altos:'Lino mate',meson:'Claro tipo piedra',pared:'Claro tipo piedra',muro:'Blanco',manija:'Herraje negro'},ini:['ollas','luz','lento'],build:cocina},
+  partes:[['bajos','Muebles bajos',MADERAS],['altos','Muebles altos',['Blanco','Lino mate','Arena','Tono roble','Tono nogal','Antracita','Verde salvia']],['meson','Mesón',['Claro tipo piedra','Gris piedra','Negro']],['pared','Salpicadero',['Claro tipo piedra','Lino mate','Arena','Verde salvia','Gris piedra']],['muro','Pintura',MUROS],['manija','Manijas',HERR],['nevera','Nevera',['Acero inoxidable','Acero negro','Negro mate','Blanco','Beige','Verde salvia','Azul niebla','Rojo vino']]],
+  col:{nevera:'Acero inoxidable',bajos:'Tono nogal',altos:'Lino mate',meson:'Claro tipo piedra',pared:'Claro tipo piedra',muro:'Blanco',manija:'Herraje negro'},ini:['ollas','luz','lento'],build:cocina},
  closet:{n:'Clóset',t:'Cuéntanos qué guardas',formas:['Corredizas','Batientes','Abierto'],med:{a:['Ancho',1.4,4,2.6],h:['Alto',2.2,2.7,2.4]},
   nec:{largo:['Vestidos y abrigos','Colgador de ropa larga'],camisas:['Muchas camisas','Doble colgador'],zapatos:['Muchos zapatos','Zapatera inclinada'],doblada:['Mucha ropa doblada','Entrepaños'],accesorios:['Joyas y accesorios','Cajones con divisiones'],maletas:['Guardo maletas','Maletero superior']},
   herr:{pantalon:['Pantalonero','Barras extraíbles'],abatible:['Colgador abatible','La ropa alta baja hacia ti'],cesto:['Cesto de ropa','Extraíble'],espejo:['Espejo en puerta','Espejo de cuerpo entero'],luz:['Luz interior','En cada módulo'],...COMUN},
