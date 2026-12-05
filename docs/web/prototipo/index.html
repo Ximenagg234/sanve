@@ -109,6 +109,33 @@ section.t{padding:100px clamp(18px,7vw,110px)}
 #envio .si{display:flex;gap:8px;align-items:flex-start}
 body.solo>*:not(main):not(#disena){display:none!important}
 body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-index:99;height:100vh!important;width:100vw!important;border-radius:0;margin:0;aspect-ratio:auto}
+#revista{display:none;text-align:center;padding:34px 0 70px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#4a362a,var(--noche) 68%)}
+[data-vista=revista] #revista{display:block}
+.libro{position:relative;margin:auto;width:min(92vw,430px,48svh + 40px);aspect-ratio:2/3.05;perspective:2200px;cursor:pointer;touch-action:pan-y;user-select:none;text-align:left;filter:drop-shadow(0 30px 40px #000a)}
+.libro.doble{width:min(94vw,1040px,108svh);aspect-ratio:3/2}
+.hoja{position:absolute;top:0;bottom:0;left:0;width:100%;container-type:size}
+.doble .hoja{width:50%}.doble .der,.doble .vuela{left:50%}.libro:not(.doble) .izq{display:none}
+.vuela{transform-origin:left center;transform-style:preserve-3d;z-index:2}.vuela[hidden]{display:none}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;container-type:size}
+.cara::after{content:"";position:absolute;inset:0;background:#1a100a;opacity:var(--sombra,0);pointer-events:none}
+.dorso{transform:rotateY(180deg)}.hueco{height:100%}
+.pag{position:relative;height:100%;overflow:hidden;background:var(--marfil);color:var(--nogal);display:flex;flex-direction:column;padding:8cqw;gap:3cqw;font-size:clamp(11px,3.4cqw,16px)}
+.doble .izq .pag,.doble .dorso .pag{box-shadow:inset -22px 0 26px -20px #0006;border-radius:6px 0 0 6px}
+.doble .der .pag,.doble .frente .pag{box-shadow:inset 22px 0 26px -20px #0006;border-radius:0 6px 6px 0}
+.pag small{font-size:.74em;letter-spacing:.26em;text-transform:uppercase;color:var(--nuez)}
+.pag h3{font-size:clamp(1.3rem,8cqw,2.3rem)}
+.pag .num{position:absolute;bottom:2.5cqw;right:4cqw;font:400 .8em Tinos,serif;color:var(--roble)}
+.pag img{display:block;width:100%;object-fit:cover}
+.tapa{background:linear-gradient(140deg,#4a362a,var(--nogal) 55%,#1c130e);color:var(--lino);align-items:center;justify-content:center;text-align:center}
+.pag.tapa small{color:var(--arena)}.tapa b{font:400 13cqw Tinos,serif;letter-spacing:.24em;padding-left:.24em}.tapa i{width:18cqw;height:1px;background:var(--arena)}.tapa em{position:absolute;bottom:6cqh;font-size:.85em;color:var(--arena)}
+.indice{justify-content:center}.indice ol{list-style:none}.indice button{display:flex;align-items:baseline;gap:8px;width:100%;background:none;border:0;padding:2.2cqh 0;font:400 1em Jost,sans-serif;color:inherit;cursor:pointer;text-align:left}.indice u{flex:1;border-bottom:1px dotted var(--arena);text-decoration:none}
+.lamina{padding:0}.lamina img{height:100%}.pag.lamina .num{color:#fff;text-shadow:0 1px 6px #000}
+.info .detalle{flex:1;min-height:0;border-radius:3px}.info dl,.junta dl{margin:0}.pag dl div{padding:1.4cqh 0;border-color:var(--lino)}.pag dt{color:var(--nuez)}
+.info dl{margin-top:auto}
+.junta{padding:0;gap:0}.junta>img{flex:1;min-height:0}.junta>div{display:flex;flex-direction:column;gap:1.2cqh;padding:4cqw 7cqw 9cqw}
+.acc{display:flex;flex-wrap:wrap;gap:8px}.acc button,.acc a{font:400 .9em Jost,sans-serif;border:1px solid var(--nogal);border-radius:30px;padding:.55em 1.1em;background:var(--nogal);color:var(--lino);cursor:pointer;text-decoration:none}.acc a{background:none;color:var(--nogal)}
+.ayuda{margin-top:18px}
+@media(max-width:420px){.tabs button{padding:8px 11px;font-size:.76rem}}
 </style></head><body>
 <nav><span class="m">SANVÉ</span><div><a href="#porta">Obras</a><a href="#disena">Diseña tu espacio</a><a href="#proceso">Cómo trabajamos</a><a href="#julian">Julián</a></div></nav>
 <span class="aviso">Prototipo interno · fotos sin autorización de publicación</span>
@@ -120,7 +147,7 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 </header>
 
 <main>
-<div id="porta"><div class="tabs" role="group" aria-label="Forma de ver las obras"><button data-v="carrusel">Deslizar</button><button data-v="recorrido">Recorrido 3D</button><button data-v="lista">Lista</button></div></div>
+<div id="porta"><div class="tabs" role="group" aria-label="Forma de ver las obras"><button data-v="carrusel">Deslizar</button><button data-v="revista">Revista</button><button data-v="recorrido">Recorrido 3D</button><button data-v="lista">Lista</button></div></div>
 <section id="carrusel" aria-label="Portafolio">
 <span class="et">Portafolio</span><h2>Obras de Julián</h2>
 <div class="filtros" id="filtros"></div>
@@ -129,6 +156,13 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 <div class="control"><button class="flecha" id="ant" aria-label="Obra anterior">&#8249;</button><div><h3 id="k-nombre"></h3><span class="et" id="k-tipo"></span></div><button class="flecha" id="sig" aria-label="Obra siguiente">&#8250;</button></div>
 <button class="btn" id="k-ver">Ver esta obra</button>
 <div class="tira" id="tira"></div>
+</section>
+<section id="revista" aria-label="Portafolio en revista">
+<div class="libro" id="libro" tabindex="0"><div class="hoja izq"></div><div class="hoja der"></div>
+<div class="hoja vuela" hidden><div class="cara frente"><div class="hueco"></div></div><div class="cara dorso"><div class="hueco"></div></div></div></div>
+<div class="control"><button class="flecha" id="rv-ant" aria-label="Página anterior">&#8249;</button><div><span class="et" id="rv-donde" aria-live="polite"></span></div><button class="flecha" id="rv-sig" aria-label="Página siguiente">&#8250;</button></div>
+<button class="btn" id="rv-indice">Índice</button>
+<p class="et ayuda">Arrastra o toca la página para pasarla</p>
 </section>
 <section id="galeria">
 <div class="pegado"><canvas id="c-gal"></canvas>
@@ -225,6 +259,8 @@ $('ant').onclick=()=>{usado();ir(pos-1)};$('sig').onclick=()=>{usado();ir(pos+1)
 armar('Todas');
 setTimeout(()=>{if(!window.listo3d)$('nocabe').textContent='El 3D no cargó. Revisa la conexión a internet.'},12000);
 </script>
+
+<script src="revista.js"></script>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
