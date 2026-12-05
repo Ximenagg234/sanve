@@ -1,7 +1,16 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sanvé · Prototipo</title>
-<link rel="icon" href="data:,">
+<title>Sanvé · Interiores a tu medida</title>
+<link rel="icon" href="iconos/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="iconos/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b211c">
+<meta name="application-name" content="Sanvé">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sanvé">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Tinos:ital,wght@0,400;1,400&display=swap">
 <style>
 :root{--nogal:#2b211c;--noche:#17110e;--lino:#ede6db;--marfil:#fbf8f3;--nuez:#6b4a35;--roble:#8a6a4f;--arena:#b9ab98}
@@ -160,6 +169,7 @@ section.t{padding:100px clamp(18px,7vw,110px)}
 
 <div id="ficha" role="dialog" aria-modal="true"><button class="btn" id="cerrar">Cerrar</button><div class="cuerpo"><div><img id="f-img" alt=""><div class="minis" id="f-minis"></div></div><div><span class="et" id="f-tipo"></span><h2 id="f-nombre"></h2><dl><div><dt>Materiales</dt><dd>Por confirmar</dd></div><div><dt>Zona</dt><dd>Por confirmar</dd></div><div><dt>Render</dt><dd>Pendiente</dd></div></dl><a class="btn lleno" id="f-wa" target="_blank" rel="noopener">Quiero algo así</a></div></div></div>
 
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');</script>
 <script src="fotos.js"></script><script src="config.js"></script>
 <script>
 /* Ficha y lista: funcionan aunque el 3D no cargue */
