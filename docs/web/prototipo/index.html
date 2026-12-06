@@ -213,7 +213,7 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 <div id="ficha" role="dialog" aria-modal="true"><button class="btn" id="cerrar">Cerrar</button><div class="cuerpo"><div><img id="f-img" alt=""><div class="minis" id="f-minis"></div></div><div><span class="et" id="f-tipo"></span><h2 id="f-nombre"></h2><dl><div><dt>Materiales</dt><dd>Por confirmar</dd></div><div><dt>Zona</dt><dd>Por confirmar</dd></div><div><dt>Render</dt><dd>Pendiente</dd></div></dl><a class="btn lleno" id="f-wa" target="_blank" rel="noopener">Quiero algo así</a></div></div></div>
 
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');</script>
-<script src="fotos.js"></script><script src="config.js"></script>
+<script src="fotos.js"></script><script src="config.js"></script><script src="supabase-config.js"></script>
 <script>
 /* Ficha y lista: funcionan aunque el 3D no cargue */
 window.OBRAS=[
@@ -328,7 +328,7 @@ rg.setAnimationLoop(()=>{if(visibles.get(cg))galeria();if(visibles.get(cc))cocin
 <dialog id="envio">
 <form id="f-envio">
 <h3>Enviar mi idea a Julián</h3>
-<p class="nota">Prueba: no se envía nada, queda guardado solo en este navegador. Usa datos inventados.</p>
+<p class="nota" id="e-nota"></p>
 <label>Nombre<input name="nombre" required maxlength="60"></label>
 <label>WhatsApp<input name="tel" required maxlength="20" inputmode="tel"></label>
 <label>Barrio o municipio<input name="zona" required maxlength="60"></label>
@@ -336,16 +336,28 @@ rg.setAnimationLoop(()=>{if(visibles.get(cg))galeria();if(visibles.get(cc))cocin
 <label class="si"><input type="checkbox" required> Autorizo el uso de mis datos para que Julián me contacte.</label>
 <div class="ops"><button class="btn">Enviar</button><button class="op" type="button" id="e-no">Cancelar</button></div>
 </form>
-<div id="e-ok" hidden><h3>Idea guardada</h3><p>Código <b id="e-cod"></b></p><a class="btn" id="e-ver">Ver como la recibe Julián</a> <button class="op" type="button" id="e-fin">Cerrar</button></div>
+<div id="e-ok" hidden><h3 id="e-tit">Idea guardada</h3><p>Código <b id="e-cod"></b></p><p id="e-txt"></p><a class="btn" id="e-wa" target="_blank" rel="noopener" hidden>Avisar por WhatsApp</a> <a class="btn" id="e-ver" hidden>Ver como la recibe Julián</a> <button class="op" type="button" id="e-fin">Cerrar</button></div>
 </dialog>
 <script>
-(()=>{const $=i=>document.getElementById(i),d=$('envio'),f=$('f-envio');
+(()=>{const $=i=>document.getElementById(i),d=$('envio'),f=$('f-envio'),SB=window.SUPABASE||{},real=!!(SB.url&&SB.key);
+const ERR={telefono_invalido:'Revisa el número de WhatsApp: deben ser 10 dígitos.',nombre_invalido:'Revisa tu nombre.',zona_invalida:'Revisa el barrio o municipio.',sin_autorizacion:'Debes autorizar el uso de tus datos.',demasiados_envios:'Ya enviaste varias ideas hace poco. Escríbele a Julián por WhatsApp.'};
+$('e-nota').textContent=real?'Julián recibirá tu diseño y te escribirá por WhatsApp.':'Prueba: no se envía nada, queda guardado solo en este navegador. Usa datos inventados.';
 $('enviar').onclick=()=>{if(!window.IDEA)return;f.hidden=false;$('e-ok').hidden=true;d.showModal()};
 $('e-no').onclick=$('e-fin').onclick=()=>d.close();
-f.onsubmit=e=>{e.preventDefault();let l=[];try{l=JSON.parse(localStorage.getItem('sanve-envios'))||[]}catch(_){}
- const cod='SV-'+String(101+l.length).padStart(4,'0');l.push({cod,fecha:Date.now(),...Object.fromEntries(new FormData(f)),idea:window.IDEA.leer()});
- try{localStorage.setItem('sanve-envios',JSON.stringify(l))}catch(_){alert('Este navegador no permite guardar la prueba.');return}
- f.reset();f.hidden=true;$('e-ok').hidden=false;$('e-cod').textContent=cod;$('e-ver').href='taller.html#ficha/'+cod};
+async function enviarReal(v){const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/rpc/enviar_idea',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},
+ body:JSON.stringify({p_nombre:v.nombre,p_tel:v.tel,p_zona:v.zona,p_nota:v.nota||'',p_idea:window.IDEA.leer(),p_autorizo:!!v.ok})});
+ const t=await r.json().catch(()=>null);if(!r.ok){const m=t&&t.message||'';throw new Error(ERR[m]||'No se pudo enviar. Inténtalo de nuevo o escríbele a Julián por WhatsApp.')}return t}
+function demo(v){let l=[];try{l=JSON.parse(localStorage.getItem('sanve-envios'))||[]}catch(_){}
+ const cod='SV-'+String(101+l.length).padStart(4,'0');l.push({cod,fecha:Date.now(),nombre:v.nombre,tel:v.tel,zona:v.zona,nota:v.nota,idea:window.IDEA.leer()});
+ try{localStorage.setItem('sanve-envios',JSON.stringify(l))}catch(_){throw new Error('Este navegador no permite guardar la prueba.')}return cod}
+f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.ops .btn'),v=Object.fromEntries(new FormData(f));v.ok=f.querySelector('[type=checkbox]').checked;
+ b.disabled=true;b.textContent='Enviando…';
+ try{const cod=real?await enviarReal(v):demo(v);
+  f.reset();f.hidden=true;$('e-ok').hidden=false;$('e-cod').textContent=cod;
+  $('e-txt').textContent=real?'Julián recibió tu idea. Si quieres, avísale también por WhatsApp para que la vea más rápido.':'Esto es una prueba: no se envió a nadie.';
+  const w=$('e-wa');w.hidden=!real;w.href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Julián. Te envié mi idea desde la página de Sanvé. Mi código es '+cod+'.');
+  $('e-ver').hidden=real;if(!real)$('e-ver').href='taller.html#ficha/'+cod}
+ catch(x){alert(x.message)}finally{b.disabled=false;b.textContent='Enviar'}};
 if(new URLSearchParams(location.search).has('solo'))document.body.classList.add('solo')})();
 </script>
 </body></html>

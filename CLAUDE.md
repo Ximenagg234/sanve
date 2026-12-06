@@ -5,7 +5,7 @@ Marca de renovaciones y carpintería a medida de Julián Sánchez (Cali, Yumbo y
 ## Estado (4 de diciembre de 2026)
 - Marca: diagnóstico, ADN, nombre y mood board **aprobados**. Cierre documental hecho.
 - Página web: plan **aprobado** (`docs/web/plan.md`). Antes de construir, definir el diseño con el negocio (`docs/web/inspiracion.md`).
-- Fotos de obras en `docs/fotos/obras/`: **autorización de clientes pendiente**, no publicar.
+- Fotos de obras en `docs/fotos/obras/`: los clientes autorizaron por escrito (según Ximena, 6 de diciembre de 2026); las constancias deben guardarse. Se pueden usar en la web.
 - Portal interno de gestión: **no iniciado**.
 
 ## Repositorio
