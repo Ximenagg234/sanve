@@ -3,7 +3,7 @@
 Para hacer con tu propia cuenta (6 de diciembre de 2026). Cuesta $0 y no requiere comprar dominio: la dirección es `nombre.pages.dev`. Cloudflare cambia su panel con frecuencia; si un nombre de menú no coincide, busca el equivalente.
 
 ## Antes de empezar
-- La carpeta a subir es `docs/web/publicar-prueba`. No incluye el taller privado y el aviso dice "Versión de prueba".
+- La carpeta a subir es `docs/web/publicar-prueba`. Incluye el taller privado (`/taller.html`), que pide usuario y clave; el aviso dice "Versión de prueba".
 - Si cambias algo en `docs/web/prototipo`, hay que regenerar esa carpeta antes de volver a subir.
 - Tener a mano las constancias escritas de autorización de las fotos.
 
@@ -22,10 +22,11 @@ Entra al proyecto, **Create deployment**, y sube la carpeta de nuevo. Cada subid
 - [ ] Las fotos cargan.
 - [ ] El 3D carga (necesita internet).
 - [ ] El botón de WhatsApp abre el chat con el mensaje.
-- [ ] El envío muestra el código y no aparece enlace al taller.
+- [ ] El envío muestra el código y el botón "Avisar por WhatsApp".
+- [ ] `/taller.html` pide usuario y clave, y ahí aparece el envío.
 - [ ] La app se puede instalar desde el celular (opción "Agregar a pantalla de inicio").
 
 ## Qué no hace todavía
-- El envío no le llega a Julián (queda solo en el celular de quien lo envía).
-- No hay dominio propio ni base de datos.
+- Julián no recibe aviso automático: ve los envíos al entrar al taller.
+- No hay dominio propio.
 - No pongas esta dirección en Instagram ni en tarjetas hasta tener contenido real y política de datos.
