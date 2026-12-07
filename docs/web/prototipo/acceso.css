@@ -1,0 +1,47 @@
+/* Entrada al taller */
+.acceso{position:fixed;inset:0;overflow:hidden;color:#EDE6DB;background:radial-gradient(120% 90% at 32% 38%,#4b3426 0,#241914 46%,#0f0a08 100%)}
+.acceso canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.acceso::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0f0a08aa,transparent 22%,transparent 70%,#0f0a08bb)}
+.acceso .lema{position:absolute;z-index:1;left:clamp(22px,5vw,76px);bottom:clamp(24px,7vh,70px);font:400 clamp(1.5rem,2.6vw,2.5rem)/1.2 Tinos,serif;pointer-events:none;animation:aparece 1.2s 4s both;text-shadow:0 2px 20px #000}
+.acceso .lema em{display:block;color:#c9a46a;font-style:italic}
+.acceso .firma{position:absolute;z-index:1;left:clamp(22px,5vw,76px);top:clamp(22px,5vh,48px);pointer-events:none}
+.acceso .firma b{display:block;font:400 clamp(1.5rem,2.4vw,2.2rem) Tinos,serif;letter-spacing:.42em}
+.acceso .firma span{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:#B9AB98}
+
+.acceso form{position:absolute;z-index:2;right:clamp(24px,6vw,100px);top:50%;transform:translateY(-50%);width:min(400px,40vw);padding:42px 38px 34px;border-radius:30px;
+ background:linear-gradient(160deg,#fbf8f31c,#fbf8f309);border:1px solid #ede6db26;box-shadow:0 40px 90px -30px #000,inset 0 1px 0 #ffffff1f;
+ backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);animation:sube-acceso 1s .5s cubic-bezier(.2,.8,.2,1) both}
+.acceso .sello{width:58px;height:58px;display:block;margin:0 0 22px}
+.acceso h1{font-size:2.1rem;margin-bottom:4px}
+.acceso .bajada{color:#B9AB98;font-size:.92rem;margin-bottom:26px}
+.acceso .campo{position:relative;margin-bottom:16px}
+.acceso .campo input{width:100%;height:58px;padding:22px 18px 6px;font-size:16px;color:#FBF8F3;background:#0f0a0866;border:1px solid #ede6db2e;border-radius:16px;transition:border-color .25s,background .25s}
+.acceso .campo input:focus{outline:0;border-color:#c9a46a;background:#0f0a0899;box-shadow:0 0 0 3px #c9a46a33}
+.acceso .campo label{position:absolute;left:19px;top:18px;color:#B9AB98;pointer-events:none;transition:.2s}
+.acceso .campo input:focus+label,.acceso .campo input:not(:placeholder-shown)+label,.acceso .campo input:autofill+label{top:8px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#c9a46a}
+.acceso .campo input:-webkit-autofill{-webkit-text-fill-color:#FBF8F3;transition:background-color 9999s}
+.acceso .campo .ojo{position:absolute;right:8px;top:9px;height:40px;padding:0 12px;border-radius:12px;font-size:.78rem;color:#B9AB98}
+.acceso .entrar{position:relative;overflow:hidden;width:100%;height:58px;margin-top:8px;border-radius:40px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;font-size:.82rem;color:#2B211C;
+ background:linear-gradient(115deg,#f6ecdc,#d9bb88 55%,#c09a5f);box-shadow:0 18px 34px -16px #c9a46acc;transition:transform .2s}
+.acceso .entrar:hover{transform:translateY(-2px)}
+.acceso .entrar::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffffb0,transparent);animation:brillo 4.5s 5s infinite}
+.acceso .entrar:disabled{opacity:.65;transform:none}
+.acceso .error{min-height:1.4em;margin-top:12px;text-align:center;font-size:.88rem;color:#ffc9a8}
+.acceso.entrando form,.acceso.entrando .lema,.acceso.entrando .firma{opacity:0;transition:opacity .45s}
+.acceso.entrando{animation:a-marfil .35s .6s forwards}
+@keyframes sube-acceso{from{opacity:0;translate:0 34px}}
+@keyframes aparece{from{opacity:0;translate:0 14px}}
+@keyframes brillo{0%{left:-60%}22%,100%{left:130%}}
+@keyframes a-marfil{to{filter:brightness(3);opacity:0}}
+
+@media(max-width:899px){
+ .acceso .firma{left:0;right:0;text-align:center}
+ .acceso .firma b{padding-left:.42em}
+ .acceso .lema{display:none}
+ .acceso form{left:0;right:0;bottom:0;top:auto;transform:none;width:auto;max-width:520px;margin:auto;padding:24px 22px calc(18px + env(safe-area-inset-bottom));border-radius:32px 32px 0 0;border-bottom:0}
+ .acceso .sello{display:none}
+ .acceso h1{font-size:1.65rem;text-align:center}.acceso .bajada{text-align:center;margin-bottom:18px}
+ .acceso .campo{margin-bottom:11px}
+}
+@media(max-height:640px) and (max-width:899px){.acceso .bajada{display:none}.acceso .error{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.acceso *,.acceso{animation:none!important}}
