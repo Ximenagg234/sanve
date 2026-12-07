@@ -28,6 +28,7 @@ function cliente(f){
  const e=idea&&Object.hasOwn(ESP,idea.c)?idea.c:Object.hasOwn(ESP,f.espacio)?f.espacio:'cocina';
  return{id:f.id,token:f.token,cod:u.codigo||'',nombre:f.nombre,tel:f.telefono,zona:f.zona||'',etapa:f.etapa,e,idea,
   paso:f.proximo_paso||'Responder la idea',cuando:f.proximo_fecha?new Date(f.proximo_fecha+'T00:00'):dia(0),
+  correo:f.correo||'',direccion:f.direccion||'',creado:new Date(f.creado),
   nota:f.notas||'',pedido:u.nota||'',hist:Array.isArray(f.historial)?f.historial.map(String):[]}}
 const enlace=c=>new URL('mi-proyecto.html?t='+encodeURIComponent(c.token),location.href).href;
 
@@ -65,6 +66,25 @@ async function crear(v,form){
    body:JSON.stringify({nombre:v.nombre.trim(),telefono:tel,zona:v.zona.trim(),espacio:v.espacio,proximo_paso:'Responder',proximo_fecha:dia(0).toLocaleDateString('sv'),historial:[corta(new Date())+': registrado en el taller']})});
   C.unshift(cliente(f));$('hoja').close();ultimo=f.id;location.hash='c/'+f.id}
  catch(e){error(e.estado===409?'Ya hay un cliente con ese número.':'No se pudo guardar. Revisa la conexión.')}}
+async function editar(id,v,form){
+ let tel=v.tel.replace(/\D/g,'');if(tel.length===12&&tel.startsWith('57'))tel=tel.slice(2);
+ const b=form.querySelector('button'),error=t=>{$('nf-error').textContent=t;b.disabled=false};
+ if(tel.length!==10)return error('El WhatsApp debe tener 10 dígitos.');
+ const d={nombre:v.nombre.trim(),telefono:tel,zona:v.zona.trim(),direccion:v.direccion.trim(),correo:v.correo.trim()};
+ if(d.nombre.length<2)return error('Revisa el nombre.');
+ if(d.correo&&!/^\S+@\S+\.\S+$/.test(d.correo))return error('Revisa el correo.');
+ b.disabled=true;
+ try{await api('clientes?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(d)});
+  Object.assign(buscar(id),{nombre:d.nombre,tel,zona:d.zona,direccion:d.direccion,correo:d.correo});$('hoja').close();pintar()}
+ catch(e){error(e.estado===409?'Ya hay un cliente con ese número.':'No se pudo guardar. Revisa la conexión.')}}
+/* Copia de la lista para Excel. El apóstrofo evita que un dato se ejecute como fórmula. */
+function descargar(){
+ const celda=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const filas=[['Nombre','WhatsApp','Zona','Dirección','Correo','Etapa','Espacio','Cliente desde','Notas'],
+  ...ordenados().map(c=>[c.nombre,c.tel,c.zona,c.direccion,c.correo,c.etapa,ESP[c.e],c.creado.toLocaleDateString('sv'),c.nota])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+filas.map(f=>f.map(celda).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.download='clientes-sanve-'+new Date().toLocaleDateString('sv')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ avisar('Lista descargada','Tiene datos personales: guárdala en un lugar seguro.')}
 async function borrar(id){
  try{clearTimeout((pendientes.get(id)||{}).t);pendientes.delete(id);
   await api('clientes?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});

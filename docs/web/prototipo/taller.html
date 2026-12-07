@@ -108,6 +108,13 @@ dialog h2{margin:0 0 6px}dialog .btn{margin-top:10px}
 .datos input{border:0;background:transparent;text-align:right;padding:0;width:auto;flex:1;min-width:0}
 .entrada{max-width:380px;margin:auto;padding:12vh 20px;display:grid;gap:14px}.entrada .marca{text-align:center;font-size:2rem;padding-left:.38em;margin-bottom:12px}
 .hueco3d{height:100%;display:grid;place-items:center;color:var(--nuez);text-align:center;padding:20px}.hueco3d svg{width:70px;height:70px;margin:0 auto 10px}
+.tabla{width:100%;border-collapse:collapse}.tabla th{text-align:left;font-weight:400;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--roble);padding:14px 14px 10px}.tabla th button{letter-spacing:inherit;text-transform:inherit}
+.tabla td{padding:12px 14px;border-top:1px solid var(--lino);vertical-align:middle}.tabla tbody tr{cursor:pointer}.tabla tbody tr:hover{background:var(--marfil)}
+.inicial{width:40px;height:40px;border-radius:50%;background:var(--lino);color:var(--nuez);display:grid;place-items:center;font:400 1.05rem Tinos,serif;flex:none}
+.quien{display:flex;align-items:center;gap:12px}.acciones{display:flex;gap:8px;justify-content:flex-end}
+.redondo{width:40px;height:40px;border-radius:50%;background:var(--lino);display:grid;place-items:center;flex:none}
+.letra{font:400 1.1rem Tinos,serif;color:var(--roble);margin:18px 4px 8px}
+.cab-dir{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .prueba{display:block;text-align:center;font-size:.72rem;color:var(--roble);padding:6px}
 
 @media(max-width:480px){.regla .c{grid-template-columns:1fr 1fr}}
@@ -153,6 +160,8 @@ const I={
  atras:svg('<path d="M15 5l-7 7 7 7"/>'),
  mes:svg('<path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/>'),
  habitacion:svg('<path d="M3 18V7M3 13h18v5M21 13a4 4 0 0 0-4-4h-6v4"/>'),
+ directorio:svg('<path d="M6 3h13v18H6zM3 7h3M3 12h3M3 17h3M12.5 9a2 2 0 1 0 .01 0M9.5 16c0-2 1.5-3 3-3s3 1 3 3"/>'),
+ tel:svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
  cambiar:svg('<path d="M4 8h14l-3-3M20 16H6l3 3"/>'),
  cocina:svg('<path d="M4 4h16v16H4zM4 10h16M12 10v10M9 14v2M15 14v2"/>'),
  closet:svg('<path d="M5 3h14v18H5zM12 3v18M10 11v2M14 11v2"/>'),
@@ -204,9 +213,26 @@ function mes(){
  return `${cab('Calendario')}${seg('mes')}<div class="nav-mes"><button data-mover="-1" aria-label="Mes anterior">${I.atras}</button><h3>${base.toLocaleDateString('es-CO',{month:'long',year:'numeric'})}</h3><button data-mover="1" aria-label="Mes siguiente" style="transform:scaleX(-1)">${I.atras}</button></div>
  <div class="caja mes">${['L','M','M','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}${celdas}</div>
  <h2>${corta(new Date(sel))}</h2>${lista.map(c=>item(c,true)).join('')||'<p class="sub">Nada para este día.</p>'}`}
+const segC=v=>`<div class="seg solo-cel"><a href="#clientes" ${v==='clientes'?'aria-current="page"':''}>Seguimiento</a><a href="#directorio" ${v==='directorio'?'aria-current="page"':''}>Directorio</a></div>`;
+let orden='nombre',busca='';
+const fechaLarga=d=>d.toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'});
+const telBonito=t=>t.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
+function ordenados(){const q=busca.toLowerCase();
+ return C.filter(c=>[c.nombre,c.tel,c.zona,c.correo,c.direccion,c.cod].join(' ').toLowerCase().includes(q))
+  .sort((a,b)=>orden==='creado'?b.creado-a.creado:String(a[orden]).localeCompare(String(b[orden]),'es'))}
+const contacto=c=>`<span class="acciones"><a class="redondo" href="tel:+57${c.tel}" aria-label="Llamar a ${esc(c.nombre)}">${I.tel}</a><a class="redondo" href="https://wa.me/57${c.tel}" target="_blank" rel="noopener" aria-label="WhatsApp a ${esc(c.nombre)}">${I.wa}</a></span>`;
+const inicial=c=>`<span class="inicial">${esc(c.nombre.trim().charAt(0).toUpperCase())}</span>`;
+function listado(){
+ const l=ordenados();if(!l.length)return `<p class="sub">${C.length?'Nadie coincide con la búsqueda.':'Todavía no hay clientes.'}</p>`;
+ if(innerWidth>=1000)return `<div class="caja" style="overflow:auto"><table class="tabla"><thead><tr>${[['nombre','Nombre'],['tel','WhatsApp'],['zona','Zona'],['etapa','Etapa'],['creado','Desde']].map(([k,t])=>`<th><button data-orden="${k}">${t}${orden===k?' ↓':''}</button></th>`).join('')}<th></th></tr></thead><tbody>
+  ${l.map(c=>`<tr data-ir="${c.id}"><td><span class="quien">${inicial(c)}<span><a href="#c/${c.id}">${esc(c.nombre)}</a><br><span class="sub">${esc(c.correo||ESP[c.e])}</span></span></span></td><td>${telBonito(esc(c.tel))}</td><td>${esc(c.zona||'—')}</td><td><span class="punto">${c.etapa}</span></td><td>${fechaLarga(c.creado)}</td><td>${contacto(c)}</td></tr>`).join('')}</tbody></table></div>`;
+ let letra='';return l.map(c=>{const x=orden==='nombre'?c.nombre.trim().charAt(0).toUpperCase().normalize('NFD')[0]:'';const t=x&&x!==letra?`<div class="letra">${esc(x)}</div>`:'';letra=x;
+  return `${t}<div class="caja item"><a href="#c/${c.id}" style="display:contents">${inicial(c)}<span class="t"><b>${esc(c.nombre)}</b><span class="sub">${telBonito(esc(c.tel))}${c.zona?' · '+esc(c.zona):''}</span></span></a>${contacto(c)}</div>`}).join('')}
+function directorio(){return `${cab('Directorio')}${segC('directorio')}<div class="cab-dir"><p class="sub">${C.length} ${C.length===1?'cliente':'clientes'} en total</p><button class="btn mini sec" data-csv>Descargar lista</button></div>
+ <input type="text" class="buscar" id="qd" placeholder="Buscar por nombre, número, zona o correo" value="${esc(busca)}" aria-label="Buscar en el directorio"><div id="listado">${listado()}</div>`}
 function filtrados(){return C.filter(c=>(filtro==='Activos'?activo(c):c.etapa===filtro)&&(c.nombre+ESP[c.e]+c.zona).toLowerCase().includes(texto.toLowerCase()))}
 const filas=()=>filtrados().map(c=>item(c)).join('')||'<p class="sub">Nadie en este grupo.</p>';
-function clientes(){return `${cab('Clientes')}<input type="text" class="buscar" id="q" placeholder="Buscar nombre, espacio o zona" value="${esc(texto)}" aria-label="Buscar">
+function clientes(){return `${cab('Clientes')}${segC('clientes')}<input type="text" class="buscar" id="q" placeholder="Buscar nombre, espacio o zona" value="${esc(texto)}" aria-label="Buscar">
  <div class="chips">${['Activos',...ETAPAS].map(e=>`<button data-filtro="${e}" aria-pressed="${e===filtro}">${e}</button>`).join('')}</div><div id="filas">${filas()}</div>`}
 const visor=c=>c.idea?`<iframe title="Diseño en 3D" loading="lazy" src="index.html?solo=1&idea=${encodeURIComponent(JSON.stringify(c.idea))}#disena"></iframe>`:`<div class="hueco3d"><div>${I[c.e]}<br>Sin diseño enviado desde la página.</div></div>`;
 function ficha(c){const p=PASO[c.etapa];
@@ -215,7 +241,9 @@ function ficha(c){const p=PASO[c.etapa];
  <div class="caja avance"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><span class="et">Etapa</span><h3>${c.etapa}</h3></div><button class="btn sec mini" data-etapas="${c.id}">Cambiar</button></div>
  <div class="linea">${PASOS.map((n,i)=>`<div class="${i<p||c.etapa==='Entregado'?'ok':i===p?'act':''}"><i></i>${n}</div>`).join('')}</div></div>
  <div class="fijo"><button class="btn" data-wa="${c.id}">${I.wa}${ACCION[c.etapa][0]}</button><button class="btn sec" data-etapas="${c.id}" aria-label="Cambiar etapa">${I.cambiar}</button></div>
- <h2>Qué sigue</h2><div class="caja datos"><div><span>Tarea</span><input type="text" data-paso="${c.id}" value="${esc(c.paso)}" maxlength="120" aria-label="Tarea"></div><div><span>Cuándo</span><input type="date" data-cuando="${c.id}" value="${c.cuando.toLocaleDateString('sv')}" aria-label="Fecha"></div><div><span>Zona</span><span>${esc(c.zona)}</span></div><div><span>WhatsApp</span><span>${esc(c.tel)}</span></div></div>
+ <h2>Qué sigue</h2><div class="caja datos"><div><span>Tarea</span><input type="text" data-paso="${c.id}" value="${esc(c.paso)}" maxlength="120" aria-label="Tarea"></div><div><span>Cuándo</span><input type="date" data-cuando="${c.id}" value="${c.cuando.toLocaleDateString('sv')}" aria-label="Fecha"></div></div>
+ <h2>Datos de contacto</h2><div class="caja datos"><div><span>WhatsApp</span><span>${telBonito(esc(c.tel))}</span></div><div><span>Zona</span><span>${esc(c.zona||'—')}</span></div><div><span>Dirección</span><span>${esc(c.direccion||'—')}</span></div><div><span>Correo</span><span>${esc(c.correo||'—')}</span></div><div><span>Cliente desde</span><span>${fechaLarga(c.creado)}</span></div></div>
+ <br><button class="btn mini sec" data-editar="${c.id}">Editar datos</button>
  <h2>Notas</h2><textarea rows="3" data-nota="${c.id}" placeholder="Gustos, medidas, lo que hablaron…">${esc(c.nota)}</textarea>
  ${c.pedido?`<h2>Lo que escribió</h2><p class="sub">${esc(c.pedido)}</p>`:''}
  <h2>Lo que ve el cliente</h2><a class="btn sec" target="_blank" rel="noopener" href="${enlace(c)}">Abrir su página de seguimiento</a>
@@ -235,16 +263,16 @@ let base='hoy';
 function pintar(){
  if(!sesion)return;
  const[r,a]=location.hash.slice(1).split('/'),c=buscar(a);
- const V={hoy,clientes,mes,embudo,cotizar,ajustes};
- const abierta=r==='c'&&c;if(abierta)ultimo=c.id;else base=V[r]?r:'hoy';
+ const V={hoy,clientes,directorio,mes,embudo,cotizar,ajustes};
+ const abierta=r==='c'&&c;if(abierta){ultimo=c.id;if(!['hoy','clientes','mes'].includes(base))base='clientes'}else base=V[r]?r:'hoy';
  const partida=['hoy','clientes','mes'].includes(base);
  const ancho=innerWidth>=1000,actual=buscar(ultimo)||C.filter(urge)[0]||C[0];
  if(actual)ultimo=actual.id;
  const det=!partida?'':actual?(abierta||ancho?ficha(actual):''):'<p class="sub">Cuando llegue la primera idea aparecerá aquí.</p>';
- const marca=k=>(abierta?'clientes':base)===k||(k==='hoy'&&!ancho&&!abierta&&base==='mes')?'aria-current="page"':'';
+ const marca=k=>(abierta?'clientes':!ancho&&base==='directorio'?'clientes':base)===k||(k==='hoy'&&!ancho&&!abierta&&base==='mes')?'aria-current="page"':'';
  const enlaces=l=>l.map(([k,t])=>`<a href="#${k}" ${marca(k)}>${I[k]}${t}</a>`).join('');
  $('raiz').innerHTML=`<div class="marco"><aside><span class="marca">SANVÉ</span><button class="nuevo" data-nuevo>${I.mas}Nuevo cliente</button>
- ${enlaces([NAV[0],['mes','Calendario'],NAV[1],['embudo','Embudo'],...NAV.slice(2)])}<div class="pie"><button data-salir>Salir</button></div></aside>
+ ${enlaces([NAV[0],['mes','Calendario'],NAV[1],['directorio','Directorio'],['embudo','Embudo'],...NAV.slice(2)])}<div class="pie"><button data-salir>Salir</button></div></aside>
  <main class="${abierta?'ficha-abierta':partida?'':'sin-ficha'}"><div id="lista">${V[base]()}</div><div id="detalle">${det}</div></main></div>
  <nav class="barra" aria-label="Principal">${enlaces(NAV.slice(0,2))}<button class="mas" data-nuevo aria-label="Nuevo cliente">${I.mas}</button>${enlaces(NAV.slice(2))}</nav>`}
 
@@ -262,6 +290,9 @@ document.addEventListener('click',e=>{
  if(env){const x=buscar(env.dataset.enviar),sig=ACCION[x.etapa][1];setTimeout(()=>{$('hoja').close();if(sig){x.paso='Esperar respuesta';x.cuando=dia(2);moverA(x,sig);pintar()}},100);return}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.wa)hojaWa(buscar(d.wa));
+ if(d.orden){orden=d.orden;$('listado').innerHTML=listado()}
+ if('csv'in d)descargar();
+ if(d.editar){const x=buscar(d.editar);abrir(`<h2>Editar datos</h2><form id="ef" data-id="${x.id}" style="display:grid;gap:10px"><label class="sub">Nombre<input type="text" name="nombre" value="${esc(x.nombre)}" required minlength="2" maxlength="60"></label><label class="sub">WhatsApp<input type="tel" name="tel" value="${esc(x.tel)}" required maxlength="20"></label><label class="sub">Barrio o municipio<input type="text" name="zona" value="${esc(x.zona)}" maxlength="60"></label><label class="sub">Dirección<input type="text" name="direccion" value="${esc(x.direccion)}" maxlength="160"></label><label class="sub">Correo<input type="text" inputmode="email" name="correo" value="${esc(x.correo)}" maxlength="120"></label><p class="sub" id="nf-error" role="alert"></p><button class="btn">Guardar</button></form>`)}
  if(d.etapas){const x=buscar(d.etapas);abrir(`<h2>Cambiar etapa</h2><div class="etapas">${ETAPAS.map(n=>`<button data-poner="${x.id}|${n}">${n}<span>${n===x.etapa?'●':''}</span></button>`).join('')}</div>`)}
  if(d.poner){const[id,n]=d.poner.split('|');moverA(buscar(id),n);$('hoja').close();pintar()}
  if(d.filtro){filtro=d.filtro;pintar()}
@@ -272,9 +303,11 @@ document.addEventListener('click',e=>{
  if('cerrar'in d)$('hoja').close();
  if('salir'in d)cerrarSesion();
  if('nuevo'in d)abrir(`<h2>Nuevo cliente</h2><p class="sub">Para quien llega por llamada o WhatsApp. Registra solo a quien te haya autorizado guardar sus datos.</p><br><form id="nf" style="display:grid;gap:10px"><input type="text" name="nombre" placeholder="Nombre" required minlength="2" maxlength="60"><input type="tel" name="tel" placeholder="WhatsApp (10 dígitos)" required maxlength="20"><input type="text" name="zona" placeholder="Barrio o municipio" maxlength="60"><select name="espacio" aria-label="Espacio">${Object.entries(ESP).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><p class="sub" id="nf-error" role="alert"></p><button class="btn">Guardar</button></form>`)});
-document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();crear(Object.fromEntries(new FormData(e.target)),e.target)});
+document.addEventListener('click',e=>{const f=e.target.closest('[data-ir]');if(f&&!e.target.closest('a,button'))location.hash='c/'+f.dataset.ir});
+document.addEventListener('submit',e=>{if(e.target.id==='ef'){e.preventDefault();editar(e.target.dataset.id,Object.fromEntries(new FormData(e.target)),e.target);return}if(e.target.id!=='nf')return;e.preventDefault();crear(Object.fromEntries(new FormData(e.target)),e.target)});
 document.addEventListener('input',e=>{const x=e.target,d=x.dataset;
  if(x.id==='q'){texto=x.value;$('filas').innerHTML=filas()}
+ if(x.id==='qd'){busca=x.value;$('listado').innerHTML=listado()}
  if(x.id==='msj'){const a=$('hc').querySelector('[data-enviar]');a.href=a.href.split('?')[0]+'?text='+encodeURIComponent(x.value)}
  if(d.nota){const c=buscar(d.nota);c.nota=x.value;guardarCliente(c)}
  if(d.paso){const c=buscar(d.paso);c.paso=x.value;guardarCliente(c)}
