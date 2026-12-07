@@ -72,13 +72,21 @@ async function borrar(id){
  catch(e){avisar('No se pudo borrar','Revisa la conexión.')}}
 
 function entrada(mensaje){
- $('raiz').innerHTML=`<form id="entrar" class="entrada"><span class="marca">SANVÉ</span><h1 style="text-align:center">Tu taller</h1>
- <input type="text" name="usuario" placeholder="Usuario" aria-label="Usuario" required autocomplete="username" autocapitalize="none">
- <input type="password" name="clave" placeholder="Clave" aria-label="Clave" required autocomplete="current-password">
- <p class="sub" id="e-error" role="alert" style="text-align:center">${esc(mensaje||'')}</p><button class="btn">Entrar</button></form>`;
- $('entrar').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),u=f.usuario.value.trim().toLowerCase();b.disabled=true;
-  try{await token('password',{email:u.includes('@')?u:u+TERMINA,password:f.clave.value});await cargar();pintar()}
-  catch(x){b.disabled=false;$('e-error').textContent=x.estado===400?'Usuario o clave incorrectos.':'No se pudo entrar. Revisa la conexión.'}}}
+ $('raiz').innerHTML=`<div class="acceso"><canvas aria-hidden="true"></canvas>
+ <div class="firma"><b>SANVÉ</b><span>Interiores a tu medida</span></div>
+ <p class="lema">Se ve antes.<em>Se vive después.</em></p>
+ <form id="entrar"><img class="sello" src="iconos/favicon.svg" alt=""><h1>Tu taller</h1><p class="bajada">Entra para ver lo que hay por hacer.</p>
+  <div class="campo"><input id="a-u" type="text" name="usuario" placeholder=" " required autocomplete="username" autocapitalize="none" spellcheck="false"><label for="a-u">Usuario</label></div>
+  <div class="campo"><input id="a-c" type="password" name="clave" placeholder=" " required autocomplete="current-password"><label for="a-c">Clave</label><button type="button" class="ojo" aria-pressed="false">Ver</button></div>
+  <button class="entrar">Entrar</button><p class="error" id="e-error" role="alert">${esc(mensaje||'')}</p></form></div>`;
+ const caja=$('raiz').firstElementChild,f=$('entrar'),ojo=f.querySelector('.ojo');
+ let escena=null;
+ import('./acceso3d.js').then(m=>{if(caja.isConnected)escena=m.montar(caja.querySelector('canvas'))}).catch(()=>{});
+ ojo.onclick=()=>{const ver=f.clave.type==='password';f.clave.type=ver?'text':'password';ojo.textContent=ver?'Ocultar':'Ver';ojo.setAttribute('aria-pressed',ver)};
+ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.entrar'),u=f.usuario.value.trim().toLowerCase();b.disabled=true;b.textContent='Abriendo…';$('e-error').textContent='';
+  try{await token('password',{email:u.includes('@')?u:u+TERMINA,password:f.clave.value});await cargar();
+   caja.classList.add('entrando');if(escena)await escena.salir();pintar()}
+  catch(x){b.disabled=false;b.textContent='Entrar';$('e-error').textContent=x.estado===400?'Usuario o clave incorrectos.':'No se pudo entrar. Revisa la conexión.'}}}
 function salir(){
  if(sesion)fetch(SB.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+sesion.access}}).catch(()=>{});
  recordar(null);pendientes.clear();C=[];if($('hoja').open)$('hoja').close();entrada()}
