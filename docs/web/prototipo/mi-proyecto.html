@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Tu proyecto · Sanvé</title>
+<link rel="icon" href="iconos/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Tinos&display=swap" rel="stylesheet">
+<style>
+:root{--nogal:#2B211C;--lino:#EDE6DB;--marfil:#FBF8F3;--roble:#8A6A4F;--arena:#B9AB98}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 15px/1.5 Jost,system-ui,sans-serif;background:var(--marfil);color:var(--nogal)}
+main{max-width:520px;margin:auto;padding:26px 18px 50px}
+h1,h2{font-family:Tinos,serif;font-weight:400;line-height:1.15}h1{font-size:2rem}h2{font-size:1.2rem;margin:28px 0 12px}
+.marca{display:block;text-align:center;font:400 1.5rem Tinos,serif;letter-spacing:.38em;padding-left:.38em;margin-bottom:28px}
+.et{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--roble)}.sub{color:var(--roble)}
+iframe{width:100%;height:290px;border:0;border-radius:26px;background:#d8cebf;margin-top:18px}
+.pasos{background:#fff;border-radius:22px;padding:6px 20px;box-shadow:0 10px 28px -14px #2b211c33}
+.pasos div{display:flex;gap:14px;padding:14px 0;position:relative}
+.pasos div:not(:last-child)::before{content:"";position:absolute;left:8px;top:34px;bottom:-14px;width:2px;background:var(--lino)}
+.pasos i{width:18px;height:18px;border-radius:50%;background:var(--lino);flex:none;margin-top:2px;z-index:1}
+.pasos .ok i,.pasos .ok:not(:last-child)::before{background:var(--nogal)}.pasos .act i{background:var(--marfil);border:5px solid var(--nogal)}
+.pasos .no{color:var(--arena)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:30px;background:var(--nogal);color:var(--marfil);text-decoration:none;font-weight:500;margin-top:24px}
+footer{text-align:center;font-size:.8rem;margin-top:22px}footer a{color:var(--roble)}
+</style></head><body><main><span class="marca">SANVÉ</span><div id="m"><p class="sub">Cargando tu proyecto…</p></div></main>
+<script src="supabase-config.js"></script>
+<script>
+'use strict';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const m=document.getElementById('m'),SB=window.SUPABASE||{},t=new URLSearchParams(location.search).get('t')||'';
+const PASO={Nuevo:0,Contactado:0,Visita:1,Render:2,Cotizado:3,Aprobado:4,'En obra':4,Entregado:5,Perdido:0};
+const D=[['Recibimos tu idea','Julián la revisa y te escribe.'],['Visita y medidas','Se toman las medidas reales.'],['Render','Ves tu espacio antes de fabricarlo.'],['Cotización','Revisas el valor y apruebas.'],['Fabricación e instalación','Tu mueble toma forma.'],['Entrega','Listo para vivirlo.']];
+const NOMBRE={cocina:'cocina',closet:'clóset',sala:'sala de TV',habitacion:'habitación',bano:'baño'};
+const wa=x=>'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/573205827678?text='+encodeURIComponent('Hola, Julián. Te escribo sobre mi proyecto'+x+'.')+'">Escribirle a Julián</a>';
+const nada=()=>{m.innerHTML='<h1>No encontramos tu proyecto</h1><p class="sub">Revisa que el enlace esté completo o pídele uno nuevo a Julián.</p>'+wa('')};
+(async()=>{
+ if(!SB.url||!/^[0-9a-f-]{36}$/i.test(t))return nada();
+ try{const r=await fetch(SB.url+'/rest/v1/rpc/seguimiento',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({p_token:t})});
+  if(!r.ok)throw 0;const d=await r.json();if(!d)return nada();
+  const p=PASO[d.etapa]??0,pausa=d.etapa==='Perdido',idea=d.idea&&typeof d.idea==='object'?d.idea:null,esp=NOMBRE[idea?idea.c:d.espacio]||'proyecto';
+  m.innerHTML=`<span class="et">${d.codigo?esc(d.codigo)+' · ':''}Tu ${esp}</span><h1>${pausa?'Proyecto en pausa':D[p][0]}</h1><p class="sub">Hola, ${esc(d.nombre)}. ${pausa?'Si quieres retomarlo, escríbele a Julián.':D[p][1]}</p>
+  ${idea?`<iframe title="Tu diseño en 3D" src="index.html?solo=1&idea=${encodeURIComponent(JSON.stringify(idea))}#disena"></iframe>`:''}
+  <h2>Cómo va</h2><div class="pasos">${D.map(([a,b],i)=>`<div class="${pausa?'no':i<p||d.etapa==='Entregado'?'ok':i===p?'act':'no'}"><i></i><span><b style="font-weight:500">${a}</b><br><small>${b}</small></span></div>`).join('')}</div>
+  ${wa(d.codigo?' '+d.codigo:'')}<footer><a href="privacidad.html">Tratamiento de tus datos</a></footer>`}
+ catch(e){m.innerHTML='<h1>No se pudo cargar</h1><p class="sub">Revisa tu conexión e inténtalo de nuevo.</p>'+wa('')}})();
+</script></body></html>
