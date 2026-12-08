@@ -235,12 +235,12 @@ let clave='cocina',vista=null,encuadre='';
 function construir(){if(escena){ec.remove(escena);escena.traverse(o=>o.geometry?.dispose())}escena=new THREE.Group();ec.add(escena);moviles=[];vista=E.build();
  /* al reconstruir con todo abierto, no repetir la animación */
  if(abierto)moviles.forEach(m=>m.o[m.tipo][m.eje]=m.b);
- $('nocabe').textContent=vista.falta.length?'Con estas medidas no cupo en el dibujo: '+vista.falta.join(', ')+'. Julián lo resuelve contigo.':'';resumen()}
+ $('nocabe').textContent=vista.falta.length?'Con estas medidas no cupo en el dibujo: '+vista.falta.join(', ')+'. Lo resolvemos contigo.':'';resumen()}
 function resumen(){const med=Object.entries(E.med).filter(([,d])=>!d[4]||d[4](S)).map(([k,d])=>d[0].toLowerCase()+' '+S.med[k].toFixed(1)+' m').join(', ');
  const lista=o=>Object.keys(o).filter(k=>S.nec.has(k)).map(k=>'• '+o[k][0]+': '+o[k][1].toLowerCase()).join('\n')||'• Nada marcado';
  const oculta=S.nev==='Panelada (oculta)';
  const t=`Mi idea de ${E.n.toLowerCase()}\n${S.forma}\nMedidas aproximadas: ${med}\n\nNecesidades:\n${lista(E.nec)}\n\nHerrajes y detalles:\n${lista(E.herr)}${S.nev?'\n\nNevera: '+S.nev.toLowerCase():''}\n\nAcabados:\n${E.partes.map(([k,n])=>'• '+n+': '+(k==='nevera'&&oculta?'igual a los muebles bajos':S.col[k])).join('\n')}`;
- $('resumen').textContent=t;$('cotizar').href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Julián. Armé esta idea en la página de Sanvé y quiero cotizarla.\n\n'+t)}
+ $('resumen').textContent=t;$('cotizar').href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Sanvé. Armé esta idea en la página de Sanvé y quiero cotizarla.\n\n'+t)}
 function boton(cont,txt,activo,fn,clase='op',detalle){const b=document.createElement('button');b.type='button';b.className=clase;if(clase==='op')b.textContent=txt;b.title=detalle||txt;b.setAttribute('aria-label',txt);b._a=activo;b.setAttribute('aria-pressed',activo());b.onclick=()=>{fn();pintar();construir()};cont.append(b);return b}
 function pintar(){document.querySelectorAll('.panel button,#espacios button').forEach(b=>b._a&&b.setAttribute('aria-pressed',b._a()));
  for(const k in E.med){const d=E.med[k];$('l-'+k).hidden=!!d[4]&&!d[4](S);$('v-'+k).textContent=S.med[k].toFixed(1)+' m'}E.partes.forEach(([k])=>$('n-'+k).textContent=S.col[k]);

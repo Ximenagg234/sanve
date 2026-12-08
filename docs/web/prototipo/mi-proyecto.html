@@ -36,16 +36,16 @@ footer{text-align:center;font-size:.8rem;margin-top:22px}footer a{color:var(--ro
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const m=document.getElementById('m'),SB=window.SUPABASE||{},t=new URLSearchParams(location.search).get('t')||'';
 const PASO={Nuevo:0,Contactado:0,Visita:1,Render:2,Cotizado:3,Aprobado:4,'En obra':4,Entregado:5,Perdido:0};
-const D=[['Recibimos tu idea','Julián la revisa y te escribe.'],['Visita y medidas','Se toman las medidas reales.'],['Render','Ves tu espacio antes de fabricarlo.'],['Cotización','Revisas el valor y apruebas.'],['Fabricación e instalación','Tu mueble toma forma.'],['Entrega','Listo para vivirlo.']];
+const D=[['Recibimos tu idea','La revisamos y te escribimos.'],['Visita y medidas','Se toman las medidas reales.'],['Render','Ves tu espacio antes de fabricarlo.'],['Cotización','Revisas el valor y apruebas.'],['Fabricación e instalación','Tu mueble toma forma.'],['Entrega','Listo para vivirlo.']];
 const NOMBRE={cocina:'cocina',closet:'clóset',sala:'sala de TV',habitacion:'habitación',bano:'baño'};
-const wa=x=>'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/573205827678?text='+encodeURIComponent('Hola, Julián. Te escribo sobre mi proyecto'+x+'.')+'">Escribirle a Julián</a>';
-const nada=()=>{m.innerHTML='<h1>No encontramos tu proyecto</h1><p class="sub">Revisa que el enlace esté completo o pídele uno nuevo a Julián.</p>'+wa('')};
+const wa=x=>'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/573205827678?text='+encodeURIComponent('Hola, Sanvé. Les escribo sobre mi proyecto'+x+'.')+'">Escribirnos</a>';
+const nada=()=>{m.innerHTML='<h1>No encontramos tu proyecto</h1><p class="sub">Revisa que el enlace esté completo o pídenos uno nuevo.</p>'+wa('')};
 (async()=>{
  if(!SB.url||!/^[0-9a-f-]{36}$/i.test(t))return nada();
  try{const r=await fetch(SB.url+'/rest/v1/rpc/seguimiento',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({p_token:t})});
   if(!r.ok)throw 0;const d=await r.json();if(!d)return nada();
   const p=PASO[d.etapa]??0,pausa=d.etapa==='Perdido',idea=d.idea&&typeof d.idea==='object'?d.idea:null,esp=NOMBRE[idea?idea.c:d.espacio]||'proyecto';
-  m.innerHTML=`<span class="et">${d.codigo?esc(d.codigo)+' · ':''}Tu ${esp}</span><h1>${pausa?'Proyecto en pausa':D[p][0]}</h1><p class="sub">Hola, ${esc(d.nombre)}. ${pausa?'Si quieres retomarlo, escríbele a Julián.':D[p][1]}</p>
+  m.innerHTML=`<span class="et">${d.codigo?esc(d.codigo)+' · ':''}Tu ${esp}</span><h1>${pausa?'Proyecto en pausa':D[p][0]}</h1><p class="sub">Hola, ${esc(d.nombre)}. ${pausa?'Si quieres retomarlo, escríbenos.':D[p][1]}</p>
   ${idea?`<iframe title="Tu diseño en 3D" src="index.html?solo=1&idea=${encodeURIComponent(JSON.stringify(idea))}#disena"></iframe>`:''}
   <h2>Cómo va</h2><div class="pasos">${D.map(([a,b],i)=>`<div class="${pausa?'no':i<p||d.etapa==='Entregado'?'ok':i===p?'act':'no'}"><i></i><span><b style="font-weight:500">${a}</b><br><small>${b}</small></span></div>`).join('')}</div>
   ${wa(d.codigo?' '+d.codigo:'')}<footer><a href="privacidad.html">Tratamiento de tus datos</a></footer>`}

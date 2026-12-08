@@ -80,7 +80,7 @@ section.t{padding:100px clamp(18px,7vw,110px)}
 .pasos div{background:var(--noche);padding:30px 26px;transition:background .3s}.pasos div:hover{background:var(--nogal)}
 .pasos b{font:400 2.4rem Tinos,serif;color:var(--roble)}.pasos h3{font-size:1.4rem;margin:8px 0}
 .valor{margin-top:36px;font:400 1.5rem Tinos,serif}
-#julian{background:var(--nogal);text-align:center}#julian p{max-width:620px;margin:20px auto 30px}
+#nosotros{background:var(--nogal);text-align:center}#nosotros p{max-width:620px;margin:20px auto 30px}
 @media(max-width:860px){.taller,#ficha .cuerpo{grid-template-columns:1fr}.visor{height:46svh;top:52px;z-index:5}nav a{margin-left:12px;font-size:.75rem}nav .m{display:none}nav div{margin:auto}.ver{top:62px;bottom:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#entrada *{animation:none!important}}
 #porta{background:var(--noche);scroll-margin-top:52px;display:flex;justify-content:center;padding:70px 10px 0}
@@ -143,7 +143,7 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 .ayuda{margin-top:18px}
 @media(max-width:420px){.tabs button{padding:8px 11px;font-size:.76rem}}
 </style></head><body>
-<nav><span class="m">SANVÉ</span><div><a href="#porta">Obras</a><a href="#disena">Diseña tu espacio</a><a href="#proceso">Cómo trabajamos</a><a href="#julian">Julián</a></div></nav>
+<nav><span class="m">SANVÉ</span><div><a href="#porta">Obras</a><a href="#disena">Diseña tu espacio</a><a href="#proceso">Cómo trabajamos</a><a href="#nosotros">Nosotros</a></div></nav>
 <span class="aviso">Versión de prueba</span>
 
 <header id="entrada">
@@ -155,7 +155,7 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 <main>
 <div id="porta"><div class="tabs" role="group" aria-label="Forma de ver las obras"><button data-v="carrusel">Deslizar</button><button data-v="revista">Revista</button><button data-v="recorrido">Recorrido 3D</button><button data-v="lista">Lista</button></div></div>
 <section id="carrusel" aria-label="Portafolio">
-<span class="et">Portafolio</span><h2>Obras de Julián</h2>
+<span class="et">Portafolio</span><h2>Nuestras obras</h2>
 <div class="filtros" id="filtros"></div>
 <div class="escenario" id="escenario" tabindex="0" aria-roledescription="carrusel">
 <div class="guia" id="guia"><i>&#8592;</i><span>Desliza para ver más</span><i>&#8594;</i></div></div>
@@ -180,7 +180,7 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 
 <section id="disena">
 <span class="et">Diseña tu espacio</span><h2 id="titulo">Cuéntanos cómo cocinas</h2>
-<p>Elige un espacio, marca lo que necesitas y mira cómo cambia. Es una idea orientativa: el diseño con medidas reales lo hace Julián.</p>
+<p>Elige un espacio, marca lo que necesitas y mira cómo cambia. Es una idea orientativa: el diseño con medidas reales lo preparamos contigo.</p>
 <div class="ops" id="espacios"></div>
 <div class="taller">
 <div class="visor"><canvas id="c-coc"></canvas><small>Arrastra para girar</small><button class="btn" id="abrir">Abrir y ver por dentro</button></div>
@@ -192,12 +192,12 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 <h3>4. Herrajes y detalles</h3><div class="ops" id="herr"></div>
 <p id="detalle" aria-live="polite"></p><p id="nocabe"></p>
 <div id="b-nev"><h3>Tipo de nevera</h3><div class="ops" id="neveras"></div></div>
-<p class="nota">Opciones de ejemplo: la disponibilidad la confirma Julián. La nevera es solo para visualizar el conjunto.</p>
+<p class="nota">Opciones de ejemplo: confirmamos la disponibilidad contigo. La nevera es solo para visualizar el conjunto.</p>
 <h3>5. Colores y acabados</h3><div id="partes"></div>
 </div>
 <div id="resumen"></div>
 <a class="btn" id="cotizar" target="_blank" rel="noopener">Cotizar este espacio por WhatsApp</a>
-<button class="btn" type="button" id="enviar">Enviar mi idea a Julián (prueba)</button>
+<button class="btn" type="button" id="enviar">Enviar mi idea (prueba)</button>
 </div></div>
 </section>
 <section class="t" id="proceso"><span class="et">Cómo trabajamos</span><h2>Te acompañamos de la idea a la entrega</h2>
@@ -210,9 +210,10 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 <div><b>06</b><h3>Entrega</h3>Revisamos contigo cada detalle.</div>
 </div><p class="valor">Visita y render: $20.000 por ambos, abonables al total de tu proyecto.</p></section>
 
-<section class="t" id="julian"><span class="et">Quién está detrás</span><h2>Julián Sánchez</h2>
-<p>Empecé renovando mi propia casa y llevo cinco años en el oficio. Me mueve ver cómo cambia un espacio, del antes al después.</p>
-<a class="btn lleno" target="_blank" rel="noopener" href="https://wa.me/573205827678?text=Hola%2C%20Juli%C3%A1n.%20Vi%20la%20p%C3%A1gina%20de%20Sanv%C3%A9%20y%20quiero%20cotizar%20un%20espacio.">Escribir por WhatsApp</a>
+<section class="t" id="nosotros"><span class="et">Quiénes somos</span><h2>Un proyecto pensado para ti</h2>
+<p>En Sanvé nos especializamos en asesoría personalizada para renovaciones y carpintería a medida. Escuchamos lo que necesitas y diseñamos una propuesta pensada para tus expectativas y tu presupuesto.</p>
+<p>Con cinco años en el oficio, te acompañamos desde la primera idea hasta la entrega.</p>
+<a class="btn lleno" target="_blank" rel="noopener" href="https://wa.me/573205827678?text=Hola%2C%20Sanv%C3%A9.%20Vi%20la%20p%C3%A1gina%20de%20Sanv%C3%A9%20y%20quiero%20cotizar%20un%20espacio.">Escribir por WhatsApp</a>
 <p>@sanve.interiores · Cali, Yumbo y alrededores</p></section>
 </main>
 <p style="text-align:center;padding:22px 16px 90px;font-size:.82rem;background:var(--nogal)"><a href="privacidad.html" style="color:var(--arena)">Política de tratamiento de datos</a></p>
@@ -234,7 +235,7 @@ window.OBRAS=[
 const $=id=>document.getElementById(id);
 window.abrirFicha=o=>{$('f-img').src=FOTOS[o.f[0]];$('f-img').alt=o.n;$('f-nombre').textContent=o.n;$('f-tipo').textContent=o.t;
  $('f-minis').replaceChildren(...o.f.map(k=>{const i=new Image();i.src=FOTOS[k];i.onclick=()=>$('f-img').src=i.src;return i}));
- $('f-wa').href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Julián. Vi "'+o.n+'" en la página de Sanvé y quiero algo así.');
+ $('f-wa').href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Sanvé. Vi "'+o.n+'" en la página de Sanvé y quiero algo así.');
  $('ficha').classList.add('abierta');document.body.style.overflow='hidden'};
 const cerrar=()=>{$('ficha').classList.remove('abierta');document.body.style.overflow=''};
 $('cerrar').onclick=cerrar;addEventListener('keydown',e=>e.key==='Escape'&&cerrar());
@@ -334,7 +335,7 @@ rg.setAnimationLoop(()=>{if(visibles.get(cg))galeria();if(visibles.get(cc))cocin
 </script>
 <dialog id="envio">
 <form id="f-envio">
-<h3>Enviar mi idea a Julián</h3>
+<h3>Envíanos tu idea</h3>
 <p class="nota" id="e-nota"></p>
 <label>Nombre<input name="nombre" required maxlength="60"></label>
 <label>WhatsApp<input name="tel" required maxlength="20" inputmode="tel"></label>
@@ -343,17 +344,17 @@ rg.setAnimationLoop(()=>{if(visibles.get(cg))galeria();if(visibles.get(cc))cocin
 <label class="si"><input type="checkbox" required> <span>Autorizo a Julián Sánchez (Sanvé) a tratar mis datos para contactarme y preparar mi propuesta, según la <a href="privacidad.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
 <div class="ops"><button class="btn">Enviar</button><button class="op" type="button" id="e-no">Cancelar</button></div>
 </form>
-<div id="e-ok" hidden><h3 id="e-tit">Idea guardada</h3><p>Código <b id="e-cod"></b></p><p id="e-txt"></p><a class="btn" id="e-wa" target="_blank" rel="noopener" hidden>Avisar por WhatsApp</a> <a class="btn" id="e-ver" hidden>Ver como la recibe Julián</a> <button class="op" type="button" id="e-fin">Cerrar</button></div>
+<div id="e-ok" hidden><h3 id="e-tit">Idea guardada</h3><p>Código <b id="e-cod"></b></p><p id="e-txt"></p><a class="btn" id="e-wa" target="_blank" rel="noopener" hidden>Avisar por WhatsApp</a> <a class="btn" id="e-ver" hidden>Ver como la recibe el taller</a> <button class="op" type="button" id="e-fin">Cerrar</button></div>
 </dialog>
 <script>
 (()=>{const $=i=>document.getElementById(i),d=$('envio'),f=$('f-envio'),SB=window.SUPABASE||{},real=!!(SB.url&&SB.key);
-const ERR={telefono_invalido:'Revisa el número de WhatsApp: deben ser 10 dígitos.',nombre_invalido:'Revisa tu nombre.',zona_invalida:'Revisa el barrio o municipio.',sin_autorizacion:'Debes autorizar el uso de tus datos.',demasiados_envios:'Ya enviaste varias ideas hace poco. Escríbele a Julián por WhatsApp.'};
-$('e-nota').textContent=real?'Julián recibirá tu diseño y te escribirá por WhatsApp.':'Prueba: no se envía nada, queda guardado solo en este navegador. Usa datos inventados.';
+const ERR={telefono_invalido:'Revisa el número de WhatsApp: deben ser 10 dígitos.',nombre_invalido:'Revisa tu nombre.',zona_invalida:'Revisa el barrio o municipio.',sin_autorizacion:'Debes autorizar el uso de tus datos.',demasiados_envios:'Ya enviaste varias ideas hace poco. Escríbenos por WhatsApp.'};
+$('e-nota').textContent=real?'Recibiremos tu diseño y te escribiremos por WhatsApp.':'Prueba: no se envía nada, queda guardado solo en este navegador. Usa datos inventados.';
 $('enviar').onclick=()=>{if(!window.IDEA)return;f.hidden=false;$('e-ok').hidden=true;d.showModal()};
 $('e-no').onclick=$('e-fin').onclick=()=>d.close();
 async function enviarReal(v){const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/rpc/enviar_idea',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},
  body:JSON.stringify({p_nombre:v.nombre,p_tel:v.tel,p_zona:v.zona,p_nota:v.nota||'',p_idea:window.IDEA.leer(),p_autorizo:!!v.ok})});
- const t=await r.json().catch(()=>null);if(!r.ok){const m=t&&t.message||'';throw new Error(ERR[m]||'No se pudo enviar. Inténtalo de nuevo o escríbele a Julián por WhatsApp.')}return t}
+ const t=await r.json().catch(()=>null);if(!r.ok){const m=t&&t.message||'';throw new Error(ERR[m]||'No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp.')}return t}
 function demo(v){let l=[];try{l=JSON.parse(localStorage.getItem('sanve-envios'))||[]}catch(_){}
  const cod='SV-'+String(101+l.length).padStart(4,'0');l.push({cod,fecha:Date.now(),nombre:v.nombre,tel:v.tel,zona:v.zona,nota:v.nota,idea:window.IDEA.leer()});
  try{localStorage.setItem('sanve-envios',JSON.stringify(l))}catch(_){throw new Error('Este navegador no permite guardar la prueba.')}return cod}
@@ -361,8 +362,8 @@ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.ops .btn'),v=O
  b.disabled=true;b.textContent='Enviando…';
  try{const cod=real?await enviarReal(v):demo(v);
   f.reset();f.hidden=true;$('e-ok').hidden=false;$('e-cod').textContent=cod;
-  $('e-txt').textContent=real?'Julián recibió tu idea. Si quieres, avísale también por WhatsApp para que la vea más rápido.':'Esto es una prueba: no se envió a nadie.';
-  const w=$('e-wa');w.hidden=!real;w.href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Julián. Te envié mi idea desde la página de Sanvé. Mi código es '+cod+'.');
+  $('e-txt').textContent=real?'Recibimos tu idea. Si quieres, avísanos también por WhatsApp para verla más rápido.':'Esto es una prueba: no se envió a nadie.';
+  const w=$('e-wa');w.hidden=!real;w.href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Sanvé. Les envié mi idea desde la página de Sanvé. Mi código es '+cod+'.');
   $('e-ver').hidden=real;if(!real)$('e-ver').href='taller.html#ficha/'+cod}
  catch(x){alert(x.message)}finally{b.disabled=false;b.textContent='Enviar'}};
 if(new URLSearchParams(location.search).has('solo'))document.body.classList.add('solo')})();
