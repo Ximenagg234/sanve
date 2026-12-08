@@ -79,7 +79,14 @@ section.t{padding:100px clamp(18px,7vw,110px)}
 .pasos div{background:var(--noche);padding:30px 26px;transition:background .3s}.pasos div:hover{background:var(--nogal)}
 .pasos b{font:400 2.4rem Tinos,serif;color:var(--roble)}.pasos h3{font-size:1.4rem;margin:8px 0}
 .valor{margin-top:36px;font:400 1.5rem Tinos,serif}
-.redes a{display:inline-flex;align-items:center;gap:9px;color:inherit}
+#redes{background:var(--noche);text-align:center;padding:80px 16px 60px}#redes h2{margin:8px 0 30px}
+.mosaico{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:900px;margin:0 auto 30px}
+.mosaico a{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:14px;border:1px solid #4b3b30}
+.mosaico img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s,filter .6s;filter:brightness(.85)}.mosaico a:hover img{transform:scale(1.05);filter:none}
+.botones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.botones a{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border:1px solid var(--roble);border-radius:40px;color:var(--lino);text-decoration:none;letter-spacing:.04em;transition:background .3s,color .3s}
+.botones small{color:var(--arena);transition:color .3s}.botones a:hover,.botones a:hover small{background:var(--lino);color:var(--nogal)}
+@media(max-width:620px){.mosaico{grid-template-columns:1fr 1fr}}
 #nosotros{background:var(--nogal);text-align:center}#nosotros p{max-width:620px;margin:20px auto 30px}
 @media(max-width:860px){.taller,#ficha .cuerpo{grid-template-columns:1fr}.visor{height:46svh;top:52px;z-index:5}nav a{margin-left:12px;font-size:.75rem}nav .m{display:none}nav div{margin:auto}.ver{top:62px;bottom:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#entrada *{animation:none!important}}
@@ -209,10 +216,13 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 <p>En Sanvé nos especializamos en asesoría personalizada para renovaciones y carpintería a medida. Escuchamos lo que necesitas y diseñamos una propuesta pensada para tus expectativas y tu presupuesto.</p>
 <p>Con cinco años en el oficio, te acompañamos desde la primera idea hasta la entrega.</p>
 <a class="btn lleno" target="_blank" rel="noopener" href="https://wa.me/573205827678?text=Hola%2C%20Sanv%C3%A9.%20Vi%20la%20p%C3%A1gina%20de%20Sanv%C3%A9%20y%20quiero%20cotizar%20un%20espacio.">Escribir por WhatsApp</a>
-<p class="redes"><a href="https://www.instagram.com/sanve.interiores/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>@sanve.interiores</a></p>
 <p>Cali, Yumbo y alrededores</p></section>
+
+<section id="redes" aria-label="Redes de Sanvé"><span class="et">Del taller a tu pantalla</span><h2>Síguenos de cerca</h2>
+<div class="mosaico" id="mosaico"></div>
+<div class="botones" id="botones"><a href="https://www.instagram.com/sanve.interiores/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>Instagram<small>@sanve.interiores</small></a></div></section>
 </main>
-<p style="text-align:center;padding:22px 16px 90px;font-size:.82rem;background:var(--nogal)"><a href="https://www.instagram.com/sanve.interiores/" target="_blank" rel="noopener" style="color:var(--arena)">Instagram</a> &nbsp;·&nbsp; <a href="privacidad.html" style="color:var(--arena)">Política de tratamiento de datos</a></p>
+<p style="text-align:center;padding:22px 16px 90px;font-size:.82rem;background:var(--nogal)"><a href="privacidad.html" style="color:var(--arena);text-decoration:none">Política de tratamiento de datos</a></p>
 
 <div id="ficha" role="dialog" aria-modal="true"><button class="btn" id="cerrar">Cerrar</button><div class="cuerpo"><div><img id="f-img" alt=""><div class="minis" id="f-minis"></div></div><div><span class="et" id="f-tipo"></span><h2 id="f-nombre"></h2><dl id="f-datos"></dl><a class="btn lleno" id="f-wa" target="_blank" rel="noopener">Quiero algo así</a></div></div></div>
 
@@ -232,6 +242,8 @@ $('cerrar').onclick=cerrar;addEventListener('keydown',e=>e.key==='Escape'&&cerra
 const previa=new URLSearchParams(location.search).get('previa');
 if(previa)document.body.classList.add('previa');
 OBRAS_LISTAS.then(()=>{
+/* Mosaico de obras que lleva a Instagram */
+$('mosaico').innerHTML=OBRAS.slice(0,4).map(o=>`<a href="https://www.instagram.com/sanve.interiores/" target="_blank" rel="noopener" aria-label="Ver más en Instagram"><img src="${o.f[0]}" alt="${o.n}" loading="lazy"></a>`).join('');
 document.body.dataset.vista=['carrusel','revista','recorrido'].includes(previa)?previa:window.VISTA;
 /* carrusel */
 let lista=OBRAS,pos=0,arrastre=null,movido=0;
