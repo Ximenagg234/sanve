@@ -82,6 +82,7 @@ section.t{padding:100px clamp(18px,7vw,110px)}
 .pasos div{background:var(--noche);padding:30px 26px;transition:background .3s}.pasos div:hover{background:var(--nogal)}
 .pasos b{font:400 2.4rem Tinos,serif;color:var(--roble)}.pasos h3{font-size:1.4rem;margin:8px 0}
 .valor{margin-top:36px;font:400 1.5rem Tinos,serif}
+.redes a{display:inline-flex;align-items:center;gap:9px;color:inherit}
 #nosotros{background:var(--nogal);text-align:center}#nosotros p{max-width:620px;margin:20px auto 30px}
 @media(max-width:860px){.taller,#ficha .cuerpo{grid-template-columns:1fr}.visor{height:46svh;top:52px;z-index:5}nav a{margin-left:12px;font-size:.75rem}nav .m{display:none}nav div{margin:auto}.ver{top:62px;bottom:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#entrada *{animation:none!important}}
@@ -136,7 +137,7 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 .pag img{display:block;width:100%;object-fit:cover}
 .tapa{background:linear-gradient(140deg,#4a362a,var(--nogal) 55%,#1c130e);color:var(--lino);align-items:center;justify-content:center;text-align:center}
 .pag.tapa small{color:var(--arena)}.tapa b{font:400 13cqw Tinos,serif;letter-spacing:.24em;padding-left:.24em}.tapa i{width:18cqw;height:1px;background:var(--arena)}.tapa em{position:absolute;bottom:6cqh;font-size:.85em;color:var(--arena)}
-.indice{justify-content:center}.indice ol{list-style:none}.indice button{display:flex;align-items:baseline;gap:8px;width:100%;background:none;border:0;padding:2.2cqh 0;font:400 1em Jost,sans-serif;color:inherit;cursor:pointer;text-align:left}.indice u{flex:1;border-bottom:1px dotted var(--arena);text-decoration:none}
+.indice{justify-content:center}.indice ol{overflow-y:auto;min-height:0;list-style:none}.indice button{display:flex;align-items:baseline;gap:8px;width:100%;background:none;border:0;padding:2.2cqh 0;font:400 1em Jost,sans-serif;color:inherit;cursor:pointer;text-align:left}.indice u{flex:1;border-bottom:1px dotted var(--arena);text-decoration:none}
 .lamina{padding:0}.lamina img{height:100%}.pag.lamina .num{color:#fff;text-shadow:0 1px 6px #000}
 .info .detalle{flex:1;min-height:0;border-radius:3px}.info dl,.junta dl{margin:0}.pag dl div{padding:1.4cqh 0;border-color:var(--lino)}.pag dt{color:var(--nuez)}
 .info dl{margin-top:auto}
@@ -216,32 +217,28 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 <p>En Sanvé nos especializamos en asesoría personalizada para renovaciones y carpintería a medida. Escuchamos lo que necesitas y diseñamos una propuesta pensada para tus expectativas y tu presupuesto.</p>
 <p>Con cinco años en el oficio, te acompañamos desde la primera idea hasta la entrega.</p>
 <a class="btn lleno" target="_blank" rel="noopener" href="https://wa.me/573205827678?text=Hola%2C%20Sanv%C3%A9.%20Vi%20la%20p%C3%A1gina%20de%20Sanv%C3%A9%20y%20quiero%20cotizar%20un%20espacio.">Escribir por WhatsApp</a>
-<p>@sanve.interiores · Cali, Yumbo y alrededores</p></section>
+<p class="redes"><a href="https://www.instagram.com/sanve.interiores/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>@sanve.interiores</a></p>
+<p>Cali, Yumbo y alrededores</p></section>
 </main>
-<p style="text-align:center;padding:22px 16px 90px;font-size:.82rem;background:var(--nogal)"><a href="privacidad.html" style="color:var(--arena)">Política de tratamiento de datos</a></p>
+<p style="text-align:center;padding:22px 16px 90px;font-size:.82rem;background:var(--nogal)"><a href="https://www.instagram.com/sanve.interiores/" target="_blank" rel="noopener" style="color:var(--arena)">Instagram</a> &nbsp;·&nbsp; <a href="privacidad.html" style="color:var(--arena)">Política de tratamiento de datos</a></p>
 
-<div id="ficha" role="dialog" aria-modal="true"><button class="btn" id="cerrar">Cerrar</button><div class="cuerpo"><div><img id="f-img" alt=""><div class="minis" id="f-minis"></div></div><div><span class="et" id="f-tipo"></span><h2 id="f-nombre"></h2><dl><div><dt>Materiales</dt><dd>Por confirmar</dd></div><div><dt>Zona</dt><dd>Por confirmar</dd></div><div><dt>Render</dt><dd>Pendiente</dd></div></dl><a class="btn lleno" id="f-wa" target="_blank" rel="noopener">Quiero algo así</a></div></div></div>
+<div id="ficha" role="dialog" aria-modal="true"><button class="btn" id="cerrar">Cerrar</button><div class="cuerpo"><div><img id="f-img" alt=""><div class="minis" id="f-minis"></div></div><div><span class="et" id="f-tipo"></span><h2 id="f-nombre"></h2><dl id="f-datos"></dl><a class="btn lleno" id="f-wa" target="_blank" rel="noopener">Quiero algo así</a></div></div></div>
 
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');</script>
-<script src="fotos.js"></script><script src="config.js"></script><script src="supabase-config.js"></script>
+<script src="config.js"></script><script src="supabase-config.js"></script><script src="obras.js"></script>
 <script>
 /* Ficha y lista: funcionan aunque el 3D no cargue */
-window.OBRAS=[
- {n:'Cocina roble claro',t:'Cocina',f:['3124','3129']},
- {n:'Cocina antracita',t:'Cocina',f:['7334','7338']},
- {n:'Clóset con luz',t:'Clóset',f:['4932','4934']},
- {n:'Baño claro',t:'Baño',f:['3357','3354']},
- {n:'Mueble de TV con listones',t:'Sala',f:['9538']},
- {n:'Cocina gris en zigzag',t:'Cocina',f:['6470']},
- {n:'Baño con ducha',t:'Baño',f:['1023']}];
 const $=id=>document.getElementById(id);
-window.abrirFicha=o=>{$('f-img').src=FOTOS[o.f[0]];$('f-img').alt=o.n;$('f-nombre').textContent=o.n;$('f-tipo').textContent=o.t;
- $('f-minis').replaceChildren(...o.f.map(k=>{const i=new Image();i.src=FOTOS[k];i.onclick=()=>$('f-img').src=i.src;return i}));
+window.abrirFicha=o=>{$('f-img').src=o.f[0];$('f-img').alt=o.n;$('f-nombre').textContent=o.n;$('f-tipo').textContent=o.t;
+ $('f-minis').replaceChildren(...[...o.f,...(o.r?[o.r]:[])].map(k=>{const i=new Image();i.src=k;i.alt=k===o.r?'Render':o.n;i.onclick=()=>$('f-img').src=i.src;return i}));
+ $('f-datos').innerHTML=[['Materiales',o.m],['Zona',o.z],['Render',o.r?'Es la última imagen':'']].filter(d=>d[1]).map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('');
  $('f-wa').href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Sanvé. Vi "'+o.n+'" en la página de Sanvé y quiero algo así.');
  $('ficha').classList.add('abierta');document.body.style.overflow='hidden'};
 const cerrar=()=>{$('ficha').classList.remove('abierta');document.body.style.overflow=''};
 $('cerrar').onclick=cerrar;addEventListener('keydown',e=>e.key==='Escape'&&cerrar());
-OBRAS.forEach(o=>{const f=document.createElement('figure');f.tabIndex=0;f.innerHTML=`<img src="${FOTOS[o.f[0]]}" alt="${o.n}"><figcaption>${o.n}</figcaption>`;f.onclick=()=>abrirFicha(o);f.onkeydown=e=>e.key==='Enter'&&abrirFicha(o);$('lista').append(f)});
+/* El portafolio se dibuja cuando llega la lista */
+OBRAS_LISTAS.then(()=>{
+OBRAS.forEach(o=>{const f=document.createElement('figure');f.tabIndex=0;f.innerHTML=`<img src="${o.f[0]}" alt="${o.n}"><figcaption>${o.n}</figcaption>`;f.onclick=()=>abrirFicha(o);f.onkeydown=e=>e.key==='Enter'&&abrirFicha(o);$('lista').append(f)});
 const vista=v=>{document.body.dataset.vista=v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{vista(b.dataset.v);$('porta').scrollIntoView()});vista('carrusel');
 /* carrusel */
@@ -255,9 +252,9 @@ function pinta(suelto=true){const p=pos;[...esc.querySelectorAll('.carta')].forE
  [...$('tira').children].forEach((b,j)=>b.setAttribute('aria-current',j===i))}
 const ir=i=>{pos=Math.max(0,Math.min(lista.length-1,Math.round(i)));pinta()};
 function armar(tipo){lista=tipo==='Todas'?OBRAS:OBRAS.filter(o=>o.t===tipo);esc.querySelectorAll('.carta').forEach(c=>c.remove());$('tira').replaceChildren();
- lista.forEach((o,i)=>{const c=document.createElement('div');c.className='carta';c.innerHTML=`<img src="${FOTOS[o.f[0]]}" alt="${o.n}" draggable="false">`;c.onclick=()=>{if(movido>8)return;usado();i===pos?abrirFicha(o):ir(i)};esc.append(c);
-  const b=document.createElement('button');b.setAttribute('aria-label',o.n);b.innerHTML=`<img src="${FOTOS[o.f[0]]}" alt="">`;b.onclick=()=>{usado();ir(i)};$('tira').append(b)});
- pos=tipo==='Todas'?1:0;pinta();document.querySelectorAll('#filtros button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===tipo))}
+ lista.forEach((o,i)=>{const c=document.createElement('div');c.className='carta';c.innerHTML=`<img src="${o.f[0]}" alt="${o.n}" draggable="false">`;c.onclick=()=>{if(movido>8)return;usado();i===pos?abrirFicha(o):ir(i)};esc.append(c);
+  const b=document.createElement('button');b.setAttribute('aria-label',o.n);b.innerHTML=`<img src="${o.f[0]}" alt="">`;b.onclick=()=>{usado();ir(i)};$('tira').append(b)});
+ pos=tipo==='Todas'?Math.min(1,lista.length-1):0;pinta();document.querySelectorAll('#filtros button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===tipo))}
 ['Todas',...new Set(OBRAS.map(o=>o.t))].forEach(t=>{const b=document.createElement('button');b.className='op';b.textContent=t;b.onclick=()=>armar(t);$('filtros').append(b)});
 esc.onpointerdown=e=>{arrastre={x:e.clientX,p:pos};movido=0};
 addEventListener('pointermove',e=>{if(!arrastre)return;const dx=e.clientX-arrastre.x;movido=Math.abs(dx);if(movido>8){usado();pos=Math.max(-.3,Math.min(lista.length-.7,arrastre.p-dx/(esc.clientWidth*.32)));pinta(false)}});
@@ -267,6 +264,7 @@ let rueda=0;esc.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.d
 esc.onkeydown=e=>{if(e.key==='ArrowRight'){usado();ir(pos+1)}if(e.key==='ArrowLeft'){usado();ir(pos-1)}if(e.key==='Enter')abrirFicha(lista[pos])};
 $('ant').onclick=()=>{usado();ir(pos-1)};$('sig').onclick=()=>{usado();ir(pos+1)};$('k-ver').onclick=()=>abrirFicha(lista[pos]);
 armar('Todas');
+});
 setTimeout(()=>{if(!window.listo3d)$('nocabe').textContent='El 3D no cargó. Revisa la conexión a internet.'},12000);
 </script>
 
@@ -291,6 +289,8 @@ function ajustar(r,cam){const c=r.domElement,w=c.clientWidth,h=c.clientHeight;if
 const visibles=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>visibles.set(e.target,e.isIntersecting)));
 
 /* ---------- GALERÍA ---------- */
+await window.OBRAS_LISTAS;
+const OBRAS=window.OBRAS;
 const cg=$('c-gal'),rg=motor(cg,1.05),eg=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,60);
 io.observe(cg);eg.background=new THREE.Color('#120d0a');eg.fog=new THREE.Fog('#120d0a',6,19);
 const PASO=4.2,LARGO=OBRAS.length*PASO+10;
@@ -306,7 +306,7 @@ const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=256;c
 const brillo=new THREE.MeshBasicMaterial({map:halo,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
 const cuadros=[];
 OBRAS.forEach((o,i)=>{const lado=i%2?1:-1,g=new THREE.Group();g.position.set(lado*1.55,1.55,-i*PASO-1);g.rotation.y=-lado*.42;eg.add(g);
- const img=new Image();img.onload=()=>{const t=new THREE.Texture(img);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;t.anisotropy=8;
+ const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{const t=new THREE.Texture(img);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;t.anisotropy=8;
   const as=img.width/img.height,h=as>1?1.45:2.15,w=h*as;
   const marco=new THREE.Mesh(new THREE.BoxGeometry(w+.14,h+.14,.09),new THREE.MeshStandardMaterial({map:madera,roughness:.4,metalness:.2}));
   const foto=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false,fog:true}));foto.position.z=.052;foto.userData.obra=o;
@@ -315,7 +315,7 @@ OBRAS.forEach((o,i)=>{const lado=i%2?1:-1,g=new THREE.Group();g.position.set(lad
   const ref=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:.09,depthWrite:false}));ref.scale.y=-1;ref.position.set(0,-3.09,.05);ref.renderOrder=2;
   const barraL=new THREE.Mesh(new THREE.BoxGeometry(w*.6,.025,.12),luzM);barraL.position.set(0,h/2+.17,.1);
   g.add(a,marco,foto,s,ref,barraL);piso.material.transparent=true;piso.material.opacity=.86;cuadros.push(foto)};
- img.src=FOTOS[o.f[0]]});
+ img.src=o.f[0]});
 let avance=0,suave=0,mx=0,my=0,actual=-1;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const rayo=new THREE.Raycaster();

@@ -3,7 +3,7 @@
 Fotos de proyectos entregadas por Julián el 4 de diciembre de 2026, para revisión según `docs/marca/manual-de-marca.md` (sección 6, Fotografía).
 
 - Son copias de trabajo (hasta 2576 px), no los originales de cámara.
-- **Autorización de los clientes para publicar: pendiente.** No usar en Instagram ni en la web hasta confirmarla.
+- Autorización de los clientes: dada por escrito, según Ximena (6 de diciembre de 2026). Guardar las constancias.
 - `IMG_6873.jpeg` muestra personas (en el borde y reflejadas en el espejo). No publicar.
 - Nombre del proyecto y material real de cada obra: pendientes de confirmar.
 
