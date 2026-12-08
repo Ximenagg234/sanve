@@ -1,16 +1,16 @@
 /* Portafolio como revista. Escritorio: doble página. Celular: una página. */
-(()=>{
+window.OBRAS_LISTAS.then(()=>{
 const $=i=>document.getElementById(i),libro=$('libro');
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,angosto=matchMedia('(max-width:760px)');
-const foto=(o,n=0,cls='')=>`<img class="${cls}" src="${FOTOS[o.f[n]]}" alt="${o.n}" draggable="false">`;
+const foto=(o,n=0,cls='')=>`<img class="${cls}" src="${o.f[n]}" alt="${o.n}" draggable="false">`;
 const wa=o=>'https://wa.me/573205827678?text='+encodeURIComponent('Hola, Sanvé. Vi "'+o.n+'" en la página de Sanvé y quiero algo así.');
-const datos='<dl><div><dt>Materiales</dt><dd>Por confirmar</dd></div><div><dt>Zona</dt><dd>Por confirmar</dd></div></dl>';
+const datos=o=>'<dl>'+[['Materiales',o.m],['Zona',o.z]].filter(d=>d[1]).map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')+'</dl>';
 const botones=(o,i)=>`<p class="acc"><button type="button" data-ver="${i}">Ver las fotos</button><a href="${wa(o)}" target="_blank" rel="noopener">Quiero algo así</a></p>`;
 const portada=()=>`<div class="pag tapa"><small>Portafolio</small><b>SANVÉ</b><i></i><h3>Nuestras obras</h3><small>Interiores a tu medida</small><em>Pasa la página &#8594;</em></div>`;
 const indice=n=>`<div class="pag indice"><small>En esta edición</small><h3>Índice</h3><ol>${OBRAS.map((o,i)=>`<li><button type="button" data-obra="${i}"><span>${o.n}</span><u></u><span>${n(i)}</span></button></li>`).join('')}</ol></div>`;
 const grande=(o,i)=>`<div class="pag lamina">${foto(o)}<span class="num">${2*i+3}</span></div>`;
-const texto=(o,i)=>`<div class="pag info"><small>${o.t}</small><h3>${o.n}</h3>${o.f[1]?foto(o,1,'detalle'):''}${datos}${botones(o,i)}<span class="num">${2*i+4}</span></div>`;
-const junta=(o,i)=>`<div class="pag junta">${foto(o)}<div><small>${o.t}</small><h3>${o.n}</h3>${datos}${botones(o,i)}</div><span class="num">${i+3}</span></div>`;
+const texto=(o,i)=>`<div class="pag info"><small>${o.t}</small><h3>${o.n}</h3>${o.f[1]?foto(o,1,'detalle'):''}${datos(o)}${botones(o,i)}<span class="num">${2*i+4}</span></div>`;
+const junta=(o,i)=>`<div class="pag junta">${foto(o)}<div><small>${o.t}</small><h3>${o.n}</h3>${datos(o)}${botones(o,i)}</div><span class="num">${i+3}</span></div>`;
 
 let doble,pliegos,act=0,vuelo=null,anim=0;
 /* cada pliego es [izquierda, derecha] en escritorio y [página] en celular */
@@ -56,4 +56,4 @@ libro.onkeydown=e=>{if(e.key==='ArrowRight')ir(act+1);if(e.key==='ArrowLeft')ir(
 $('rv-ant').onclick=()=>ir(act-1);$('rv-sig').onclick=()=>ir(act+1);$('rv-indice').onclick=()=>ir(doble?0:1);
 angosto.addEventListener('change',()=>{cancelAnimationFrame(anim);dedo=null;armar()});
 armar();
-})();
+});
