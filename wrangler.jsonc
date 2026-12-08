@@ -1,6 +1,6 @@
 // Publicación en Cloudflare: solo se sube la carpeta del sitio.
 {
-  "name": "sanve-interiores",
+  "name": "interiores",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./docs/web/prototipo" }
 }
