@@ -1,7 +1,7 @@
 /* Portafolio: se lee de la base (lo edita el taller). Si no responde, se muestra esta copia. */
 (()=>{
 const limpio=v=>String(v??'').replace(/[<>"`]/g,'');
-const aObra=f=>({n:limpio(f.nombre),t:limpio(f.tipo),m:limpio(f.materiales),z:limpio(f.zona),f:(f.fotos||[]).map(limpio),r:limpio(f.render)});
+const aObra=f=>({i:limpio(f.id||f.nombre),n:limpio(f.nombre),t:limpio(f.tipo),m:limpio(f.materiales),z:limpio(f.zona),f:(f.fotos||[]).map(limpio),r:limpio(f.render)});
 const COPIA=[['Cocina roble claro','Cocina',['3124','3129']],['Cocina antracita','Cocina',['7334','7338']],['Clóset con luz','Clóset',['4932','4934']],
  ['Baño claro','Baño',['3357','3354']],['Mueble de TV con listones','Sala',['9538']],['Cocina gris en zigzag','Cocina',['6470']],['Baño con ducha','Baño',['1023']]]
  .map(([nombre,tipo,f])=>aObra({nombre,tipo,fotos:f.map(k=>'obras/'+k+'.jpg')}));
