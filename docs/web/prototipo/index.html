@@ -163,6 +163,7 @@ nav{inset:12px 12px auto;max-width:880px;margin:auto;padding:9px 14px 9px 24px;b
 .pie h4{font:500 .72rem Jost,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--arena);margin:0 0 16px}
 .pie .cols a,.pie .cols p{display:block;color:var(--lino);text-decoration:none;opacity:.8;margin:0 0 6px;font-size:.95rem}
 .pie .cols a:hover{opacity:1}
+.si a{color:var(--nuez);text-decoration:none;font-weight:500;background:rgb(138 106 79/.16);padding:1px 9px;border-radius:99px;white-space:nowrap;transition:background .25s,color .25s}.si a:hover{background:var(--nuez);color:var(--marfil)}
 @media(prefers-reduced-motion:reduce){#entrada{animation:none}}
 #disena{background:linear-gradient(var(--noche),var(--lino) 170px,var(--lino) calc(100% - 170px),var(--noche));padding-top:200px;padding-bottom:200px}
 #nosotros{background:linear-gradient(var(--noche),var(--nogal) 140px,var(--nogal) calc(100% - 140px),var(--noche))}
@@ -380,7 +381,7 @@ rg.setAnimationLoop(()=>{if(visibles.get(cg))galeria();if(visibles.get(cc))cocin
 <label>WhatsApp<input name="tel" required maxlength="20" inputmode="tel"></label>
 <label>Barrio o municipio<input name="zona" required maxlength="60"></label>
 <label>Comentario (opcional)<textarea name="nota" rows="2" maxlength="300"></textarea></label>
-<label class="si"><input type="checkbox" required> <span>Autorizo a Julián Sánchez (Sanvé) a tratar mis datos para contactarme y preparar mi propuesta, según la <a href="privacidad.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
+<label class="si"><input type="checkbox" required> <span>Autorizo a Sanvé a tratar mis datos para contactarme y preparar mi propuesta, según la <a href="privacidad.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
 <div class="ops"><button class="btn">Enviar</button><button class="op" type="button" id="e-no">Cancelar</button></div>
 </form>
 <div id="e-ok" hidden><h3 id="e-tit">Idea guardada</h3><p>Código <b id="e-cod"></b></p><p id="e-txt"></p><a class="btn" id="e-wa" target="_blank" rel="noopener" hidden>Avisar por WhatsApp</a> <a class="btn" id="e-ver" hidden>Ver como la recibe el taller</a> <button class="op" type="button" id="e-fin">Cerrar</button></div>
