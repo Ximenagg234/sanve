@@ -113,7 +113,7 @@ body.previa>*:not(main):not(#ficha),body.previa main>*:not(#carrusel):not(#revis
 #espacios{margin-top:20px}#espacios .op{font-size:1rem;padding:11px 22px}
 #medidas label{display:block}#detalle{font-size:.85rem;color:var(--nuez);margin-top:10px}.nota{font-size:.75rem;color:var(--nuez);margin-top:6px}
 @media(prefers-reduced-motion:reduce){.guia{animation:none}}
-#enviar{display:block;width:100%;margin-top:10px;color:var(--nogal);border-color:var(--nogal)}
+#enviar{display:block;width:100%;margin-top:12px;background:var(--nogal);color:var(--lino);border-color:var(--nogal)}
 #envio .btn{background:var(--nogal);color:var(--lino);border-color:var(--nogal)}
 #envio{margin:auto;border:0;border-radius:18px;padding:22px;width:min(420px,92vw);background:var(--marfil);color:var(--nogal)}#envio::backdrop{background:#1a120ecc}
 #envio label{display:block;font-size:.85rem;margin:10px 0}#envio input:not([type=checkbox]),#envio textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 12px;border:1px solid var(--arena);border-radius:10px;font:inherit;background:#fff}
@@ -222,7 +222,7 @@ nav{inset:12px 12px auto;max-width:880px;margin:auto;padding:9px 14px 9px 24px;b
 <h3>5. Colores y acabados</h3><div id="partes"></div>
 </div>
 <div id="resumen"></div>
-<a class="btn" id="cotizar" target="_blank" rel="noopener">Cotizar este espacio por WhatsApp</a>
+<a id="cotizar" target="_blank" rel="noopener" style="display:none" aria-hidden="true"></a>
 <button class="btn" type="button" id="enviar">Enviar mi idea</button>
 </div></div>
 </section>
@@ -389,7 +389,7 @@ rg.setAnimationLoop(()=>{if(visibles.get(cg))galeria();if(visibles.get(cc))cocin
 <script>
 (()=>{const $=i=>document.getElementById(i),d=$('envio'),f=$('f-envio'),SB=window.SUPABASE||{},real=!!(SB.url&&SB.key);
 const ERR={telefono_invalido:'Revisa el número de WhatsApp: deben ser 10 dígitos.',nombre_invalido:'Revisa tu nombre.',zona_invalida:'Revisa el barrio o municipio.',sin_autorizacion:'Debes autorizar el uso de tus datos.',demasiados_envios:'Ya enviaste varias ideas hace poco. Escríbenos por WhatsApp.'};
-$('e-nota').textContent=real?'Recibiremos tu diseño y te escribiremos por WhatsApp.':'Prueba: no se envía nada, queda guardado solo en este navegador. Usa datos inventados.';
+$('e-nota').textContent=real?'Guardamos tu diseño y se abre WhatsApp para que hables directo con Sanvé.':'Prueba: no se envía nada, queda guardado solo en este navegador. Usa datos inventados.';
 $('enviar').onclick=()=>{if(!window.IDEA)return;f.hidden=false;$('e-ok').hidden=true;d.showModal()};
 $('e-no').onclick=$('e-fin').onclick=()=>d.close();
 async function enviarReal(v){const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/rpc/enviar_idea',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},
@@ -399,13 +399,14 @@ function demo(v){let l=[];try{l=JSON.parse(localStorage.getItem('sanve-envios'))
  const cod='SV-'+String(101+l.length).padStart(4,'0');l.push({cod,fecha:Date.now(),nombre:v.nombre,tel:v.tel,zona:v.zona,nota:v.nota,idea:window.IDEA.leer()});
  try{localStorage.setItem('sanve-envios',JSON.stringify(l))}catch(_){throw new Error('Este navegador no permite guardar la prueba.')}return cod}
 f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.ops .btn'),v=Object.fromEntries(new FormData(f));v.ok=f.querySelector('[type=checkbox]').checked;
- b.disabled=true;b.textContent='Enviando…';
+ b.disabled=true;b.textContent='Enviando…';let w=null;if(real){try{w=window.open('about:blank','_blank')}catch(_){}}
  try{const cod=real?await enviarReal(v):demo(v);
   f.reset();f.hidden=true;$('e-ok').hidden=false;$('e-cod').textContent=cod;
-  $('e-txt').textContent=real?'Recibimos tu idea. Si quieres, avísanos también por WhatsApp para verla más rápido.':'Esto es una prueba: no se envió a nadie.';
-  const w=$('e-wa');w.hidden=!real;w.href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Sanvé. Les envié mi idea desde la página de Sanvé. Mi código es '+cod+'.');
+  $('e-txt').textContent=real?'Recibimos tu idea y la pasamos al taller. Si no se abrió WhatsApp, toca el botón para escribirnos.':'Esto es una prueba: no se envió a nadie.';
+  const u='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Sanvé. Soy '+v.nombre+'. Les envié mi idea desde la página de Sanvé (código '+cod+') y quiero cotizarla.'+String.fromCharCode(10,10)+$('resumen').textContent);
+  const wa=$('e-wa');wa.href=u;if(real&&w){w.location.href=u;wa.hidden=true}else wa.hidden=!real;
   $('e-ver').hidden=real;if(!real)$('e-ver').href='taller.html#ficha/'+cod}
- catch(x){alert(x.message)}finally{b.disabled=false;b.textContent='Enviar'}};
+ catch(x){if(w)try{w.close()}catch(_){}alert(x.message)}finally{b.disabled=false;b.textContent='Enviar'}};
 if(new URLSearchParams(location.search).has('solo'))document.body.classList.add('solo')})();
 (()=>{const q=document.querySelectorAll('section.t>*,#nosotros>*,#redes>*,.cierre>*,.pie .cols>*');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.12});q.forEach(e=>{e.classList.add('rv');o.observe(e)})})();
 </script>
