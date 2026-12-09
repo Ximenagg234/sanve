@@ -158,14 +158,17 @@ nav{inset:12px 12px auto;max-width:880px;margin:auto;padding:9px 14px 9px 24px;b
 .cierre h2 em{color:var(--lino)}
 .cierre p{margin:0 0 30px;opacity:.88}
 .cierre .et{color:var(--lino)}
-.pie{padding:80px clamp(20px,5vw,70px) 90px;overflow:hidden;background:var(--noche)}
+.pie{padding:80px clamp(20px,5vw,70px) 110px;overflow:hidden;background:var(--noche)}
 .pie .cols{max-width:1200px;margin:0 auto 54px;display:flex;flex-wrap:wrap;gap:40px 90px;justify-content:space-between}
 .pie h4{font:500 .72rem Jost,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--arena);margin:0 0 16px}
 .pie .cols a,.pie .cols p{display:block;color:var(--lino);text-decoration:none;opacity:.8;margin:0 0 6px;font-size:.95rem}
 .pie .cols a:hover{opacity:1}
-.pie .gigante{font:400 clamp(4rem,20vw,19rem)/.85 Tinos,serif;letter-spacing:.04em;text-align:center;color:transparent;-webkit-text-stroke:1px rgb(237 230 219/.35);user-select:none;transition:.6s}
-.pie .gigante:hover{color:var(--nuez);-webkit-text-stroke-color:var(--nuez)}
 @media(prefers-reduced-motion:reduce){#entrada{animation:none}}
+#disena{background:linear-gradient(var(--noche),var(--lino) 170px,var(--lino) calc(100% - 170px),var(--noche));padding-top:200px;padding-bottom:200px}
+#nosotros{background:linear-gradient(var(--noche),var(--nogal) 140px,var(--nogal) calc(100% - 140px),var(--noche))}
+#redes{padding-top:40px}
+.rv{opacity:0;translate:0 28px;transition:opacity 1s,translate 1s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}}
 </style></head><body>
 <nav><span class="m">SANVÉ</span><div><a href="#porta">Obras</a><a href="#disena">Diseña tu espacio</a><a href="#proceso">Cómo trabajamos</a><a href="#nosotros">Nosotros</a></div></nav>
 
@@ -252,7 +255,6 @@ nav{inset:12px 12px auto;max-width:880px;margin:auto;padding:9px 14px 9px 24px;b
 <div><h4>Explorar</h4><a href="#porta">Obras</a><a href="#disena">Diseña tu espacio</a><a href="#proceso">Cómo trabajamos</a><a href="#nosotros">Nosotros</a></div>
 <div><h4>Síguenos</h4><a href="https://www.instagram.com/sanve.interiores/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/573205827678" target="_blank" rel="noopener">WhatsApp</a><a href="privacidad.html">Política de tratamiento de datos</a></div>
 </div>
-<div class="gigante" aria-hidden="true">SANVÉ</div>
 </footer>
 
 <div id="ficha" role="dialog" aria-modal="true"><button class="btn" id="cerrar">Cerrar</button><div class="cuerpo"><div><img id="f-img" alt=""><div class="minis" id="f-minis"></div></div><div><span class="et" id="f-tipo"></span><h2 id="f-nombre"></h2><dl id="f-datos"></dl><a class="btn lleno" id="f-wa" target="_blank" rel="noopener">Quiero algo así</a></div></div></div>
@@ -404,5 +406,6 @@ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.ops .btn'),v=O
   $('e-ver').hidden=real;if(!real)$('e-ver').href='taller.html#ficha/'+cod}
  catch(x){alert(x.message)}finally{b.disabled=false;b.textContent='Enviar'}};
 if(new URLSearchParams(location.search).has('solo'))document.body.classList.add('solo')})();
+(()=>{const q=document.querySelectorAll('section.t>*,#nosotros>*,#redes>*,.cierre>*,.pie .cols>*');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.12});q.forEach(e=>{e.classList.add('rv');o.observe(e)})})();
 </script>
 </body></html>
