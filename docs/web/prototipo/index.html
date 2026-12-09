@@ -164,6 +164,7 @@ nav{inset:12px 12px auto;max-width:880px;margin:auto;padding:9px 14px 9px 24px;b
 .pie .cols a,.pie .cols p{display:block;color:var(--lino);text-decoration:none;opacity:.8;margin:0 0 6px;font-size:.95rem}
 .pie .cols a:hover{opacity:1}
 .si a{color:var(--nuez);text-decoration:none;font-weight:500;background:rgb(138 106 79/.16);padding:1px 9px;border-radius:99px;white-space:nowrap;transition:background .25s,color .25s}.si a:hover{background:var(--nuez);color:var(--marfil)}
+#f-wa[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#entrada{animation:none}}
 #disena{background:linear-gradient(var(--noche),var(--lino) 170px,var(--lino) calc(100% - 170px),var(--noche));padding-top:200px;padding-bottom:200px}
 #nosotros{background:linear-gradient(var(--noche),var(--nogal) 140px,var(--nogal) calc(100% - 140px),var(--noche))}
@@ -268,8 +269,10 @@ const $=id=>document.getElementById(id);
 window.abrirFicha=o=>{$('f-img').src=o.f[0];$('f-img').alt=o.n;$('f-nombre').textContent=o.n;$('f-tipo').textContent=o.t;
  $('f-minis').replaceChildren(...[...o.f,...(o.r?[o.r]:[])].map(k=>{const i=new Image();i.src=k;i.alt=k===o.r?'Render':o.n;i.onclick=()=>$('f-img').src=i.src;return i}));
  $('f-datos').innerHTML=[['Materiales',o.m],['Zona',o.z],['Render',o.r?'Es la última imagen':'']].filter(d=>d[1]).map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('');
- $('f-wa').href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Sanvé. Vi "'+o.n+'" en la página de Sanvé y quiero algo así.');
+ $('f-wa').href='https://wa.me/573205827678?text='+encodeURIComponent('Hola, Sanvé. Vi "'+o.n+'" en la página de Sanvé y quiero algo así.\nLa obra que elegí: '+location.origin+'/?obra='+encodeURIComponent(o.i)+'&ref=1\n\nMi nombre es ');
  $('ficha').classList.add('abierta');document.body.style.overflow='hidden'};
+/* Enlace de referencia: abre la obra exacta que eligió la persona (sin el botón de pedir). */
+(window.OBRAS_LISTAS||Promise.resolve()).then(()=>{const p=new URLSearchParams(location.search),q=p.get('obra');if(!q)return;const o=window.OBRAS.find(x=>x.i===q);if(!o)return;abrirFicha(o);if(p.has('ref'))$('f-wa').hidden=true});
 const cerrar=()=>{$('ficha').classList.remove('abierta');document.body.style.overflow=''};
 $('cerrar').onclick=cerrar;addEventListener('keydown',e=>e.key==='Escape'&&cerrar());
 /* El portafolio se dibuja cuando llega la lista, con la forma elegida en el taller. */
