@@ -146,6 +146,26 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 .junta{padding:0;gap:0}.junta>img{flex:1;min-height:0}.junta>div{display:flex;flex-direction:column;gap:1.2cqh;padding:4cqw 7cqw 9cqw}
 .acc{display:flex;flex-wrap:wrap;gap:8px}.acc button,.acc a{font:400 .9em Jost,sans-serif;border:1px solid var(--nogal);border-radius:30px;padding:.55em 1.1em;background:var(--nogal);color:var(--lino);cursor:pointer;text-decoration:none}.acc a{background:none;color:var(--nogal)}
 .ayuda{margin-top:18px}
+/* mejora visual: barra de vidrio, grano, cierre y pie editorial */
+nav{inset:12px 12px auto;max-width:880px;margin:auto;padding:9px 14px 9px 24px;border-radius:99px;background:rgb(23 17 14/.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgb(237 230 219/.12)}
+@media(max-width:860px){nav{padding:8px 10px}}
+#entrada{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(60vmax 60vmax at 12% 8%,rgb(107 74 53/.9),transparent 60%),radial-gradient(50vmax 50vmax at 95% 100%,rgb(138 106 79/.5),transparent 60%),var(--noche);animation:deriva 24s ease-in-out infinite alternate;background-size:130% 130%}
+@keyframes deriva{to{background-position:30% 20%}}
+#entrada::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;mix-blend-mode:overlay;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cierre{margin:20px clamp(12px,3vw,40px) 0;border-radius:18px;text-align:center;position:relative;overflow:hidden;isolation:isolate;padding:clamp(70px,11vw,140px) 24px;background:var(--nuez)}
+.cierre::before{content:"";position:absolute;width:70vmax;height:70vmax;left:50%;top:-30vmax;translate:-50% 0;border-radius:50%;background:radial-gradient(var(--roble),transparent 65%);opacity:.7;z-index:-1}
+.cierre h2{font-family:Tinos,serif;font-weight:400;font-size:clamp(2rem,5.5vw,3.8rem);line-height:1.1;margin:16px auto 22px;max-width:820px}
+.cierre h2 em{color:var(--lino)}
+.cierre p{margin:0 0 30px;opacity:.88}
+.cierre .et{color:var(--lino)}
+.pie{padding:80px clamp(20px,5vw,70px) 90px;overflow:hidden;background:var(--noche)}
+.pie .cols{max-width:1200px;margin:0 auto 54px;display:flex;flex-wrap:wrap;gap:40px 90px;justify-content:space-between}
+.pie h4{font:500 .72rem Jost,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--arena);margin:0 0 16px}
+.pie .cols a,.pie .cols p{display:block;color:var(--lino);text-decoration:none;opacity:.8;margin:0 0 6px;font-size:.95rem}
+.pie .cols a:hover{opacity:1}
+.pie .gigante{font:400 clamp(4rem,20vw,19rem)/.85 Tinos,serif;letter-spacing:.04em;text-align:center;color:transparent;-webkit-text-stroke:1px rgb(237 230 219/.35);user-select:none;transition:.6s}
+.pie .gigante:hover{color:var(--nuez);-webkit-text-stroke-color:var(--nuez)}
+@media(prefers-reduced-motion:reduce){#entrada{animation:none}}
 </style></head><body>
 <nav><span class="m">SANVÉ</span><div><a href="#porta">Obras</a><a href="#disena">Diseña tu espacio</a><a href="#proceso">Cómo trabajamos</a><a href="#nosotros">Nosotros</a></div></nav>
 
@@ -222,7 +242,18 @@ body.solo{overflow:hidden}body.solo .visor{position:fixed!important;inset:0;z-in
 <div class="mosaico" id="mosaico"></div>
 <div class="botones" id="botones"><a href="https://www.instagram.com/sanve.interiores/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>Instagram<small>@sanve.interiores</small></a></div></section>
 </main>
-<p style="text-align:center;padding:22px 16px 90px;font-size:.82rem;background:var(--nogal)"><a href="privacidad.html" style="color:var(--arena);text-decoration:none">Política de tratamiento de datos</a></p>
+<div class="cierre"><span class="et">Empecemos</span>
+<h2>Cuéntanos tu idea y la <em>vemos</em> juntos</h2>
+<p>Visita y render: $20.000 por ambos, abonables al total de tu proyecto.</p>
+<a class="btn lleno" target="_blank" rel="noopener" href="https://wa.me/573205827678?text=Hola%2C%20Sanv%C3%A9.%20Vi%20la%20p%C3%A1gina%20de%20Sanv%C3%A9%20y%20quiero%20cotizar%20un%20espacio.">Escribir por WhatsApp</a></div>
+<footer class="pie">
+<div class="cols">
+<div><h4>Sanvé</h4><p>Interiores a tu medida</p><p>Cali, Yumbo y alrededores</p></div>
+<div><h4>Explorar</h4><a href="#porta">Obras</a><a href="#disena">Diseña tu espacio</a><a href="#proceso">Cómo trabajamos</a><a href="#nosotros">Nosotros</a></div>
+<div><h4>Síguenos</h4><a href="https://www.instagram.com/sanve.interiores/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/573205827678" target="_blank" rel="noopener">WhatsApp</a><a href="privacidad.html">Política de tratamiento de datos</a></div>
+</div>
+<div class="gigante" aria-hidden="true">SANVÉ</div>
+</footer>
 
 <div id="ficha" role="dialog" aria-modal="true"><button class="btn" id="cerrar">Cerrar</button><div class="cuerpo"><div><img id="f-img" alt=""><div class="minis" id="f-minis"></div></div><div><span class="et" id="f-tipo"></span><h2 id="f-nombre"></h2><dl id="f-datos"></dl><a class="btn lleno" id="f-wa" target="_blank" rel="noopener">Quiero algo así</a></div></div></div>
 

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sanvé · Propuesta de mejora (vista previa)</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--nogal:#2b211c;--noche:#17110e;--lino:#ede6db;--marfil:#fbf8f3;--nuez:#6b4a35;--roble:#8a6a4f;--arena:#b9ab98}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--noche);color:var(--lino);font:300 1rem/1.7 Jost,sans-serif;overflow-x:hidden}
+h1,h2,h3,.m{font-family:Tinos,serif;font-weight:400}
+em{font-style:italic;color:var(--arena)}
+.et{font:500 .72rem/1 Jost;letter-spacing:.28em;text-transform:uppercase;color:var(--arena)}
+.btn{display:inline-block;padding:15px 30px;border-radius:99px;border:1px solid rgba(237,230,219,.45);color:var(--lino);text-decoration:none;font-weight:400;letter-spacing:.04em;transition:.35s}
+.btn:hover{background:var(--lino);color:var(--nogal)}
+.btn.lleno{background:var(--lino);color:var(--nogal);border-color:var(--lino)}
+.btn.lleno:hover{background:var(--arena)}
+/* barra */
+nav{position:fixed;inset:14px 14px auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 24px;border-radius:99px;background:rgba(23,17,14,.55);backdrop-filter:blur(14px);border:1px solid rgba(237,230,219,.12);max-width:880px;margin:auto}
+nav .m{letter-spacing:.3em;font-size:1rem}
+nav div{display:flex;gap:22px;align-items:center;font-size:.88rem}
+nav a{color:var(--lino);text-decoration:none;opacity:.8}nav a:hover{opacity:1}
+nav .btn{padding:9px 18px;opacity:1}
+@media(max-width:640px){nav div a:not(.btn){display:none}}
+/* hero con degradado con grano */
+header{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 24px 90px;overflow:hidden;isolation:isolate}
+.b{position:absolute;border-radius:50%;filter:blur(90px);opacity:.75;z-index:-2;animation:flota 22s ease-in-out infinite alternate}
+.b1{width:60vmax;height:60vmax;background:var(--nuez);left:-15vmax;top:-10vmax}
+.b2{width:50vmax;height:50vmax;background:var(--roble);right:-18vmax;bottom:-18vmax;opacity:.5;animation-duration:28s}
+.b3{width:34vmax;height:34vmax;background:#c9a37a;left:35%;top:40%;opacity:.28;animation-duration:18s}
+@keyframes flota{to{transform:translate(8vmax,6vmax) scale(1.18)}}
+header::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.32;mix-blend-mode:overlay;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header .et{display:inline-block;padding:9px 16px;border:1px solid rgba(237,230,219,.25);border-radius:99px;margin-bottom:34px;backdrop-filter:blur(6px)}
+h1{font-size:clamp(2.8rem,9vw,7.4rem);line-height:1.02;letter-spacing:-.02em;margin-bottom:34px}
+header p{max-width:520px;margin:0 auto 40px;color:var(--lino);opacity:.8;font-size:1.08rem}
+header .btn+.btn{margin-left:10px}
+.baja{position:absolute;bottom:26px;left:50%;translate:-50% 0;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+/* cinta */
+.cinta{border-block:1px solid rgba(237,230,219,.12);overflow:hidden;padding:22px 0;white-space:nowrap}
+.cinta div{display:inline-flex;gap:56px;animation:corre 38s linear infinite;font:italic 1.5rem Tinos;color:var(--arena)}
+.cinta span::after{content:"✦";margin-left:56px;font-size:.8rem;color:var(--roble)}
+@keyframes corre{to{transform:translateX(-50%)}}
+/* obras */
+section{padding:clamp(70px,11vw,150px) clamp(20px,5vw,70px)}
+.cab{max-width:1200px;margin:0 auto 54px}
+h2{font-size:clamp(2.1rem,5.5vw,4rem);line-height:1.08;margin-top:16px;max-width:760px}
+.obras{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.obra{position:relative;overflow:hidden;border-radius:6px;aspect-ratio:4/5;background:var(--nogal)}
+.obra:nth-child(1){grid-column:span 7;aspect-ratio:auto;min-height:520px}
+.obra:nth-child(2){grid-column:span 5}
+.obra:nth-child(3){grid-column:span 4}.obra:nth-child(4){grid-column:span 4}.obra:nth-child(5){grid-column:span 4}
+.obra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.obra:hover img{transform:scale(1.06)}
+.obra::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(23,17,14,.75))}
+.obra span{position:absolute;left:20px;bottom:18px;z-index:2;font:italic 1.25rem Tinos}
+@media(max-width:760px){.obras>*{grid-column:span 12!important;aspect-ratio:4/5!important;min-height:0!important}}
+/* proceso pegajoso */
+.proc{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1.2fr;gap:70px}
+.proc .izq{position:sticky;top:120px;align-self:start}
+.paso{padding:34px 0;border-top:1px solid rgba(237,230,219,.14);display:grid;grid-template-columns:70px 1fr;gap:10px}
+.paso b{font:italic 2.2rem Tinos;color:var(--roble)}
+.paso h3{font-size:1.5rem;margin-bottom:6px}
+.paso p{opacity:.75}
+@media(max-width:820px){.proc{grid-template-columns:1fr;gap:30px}.proc .izq{position:static}}
+/* cta */
+.cta{margin:0 clamp(12px,3vw,40px);border-radius:18px;text-align:center;position:relative;overflow:hidden;isolation:isolate;padding:clamp(80px,12vw,160px) 24px;background:var(--nuez)}
+.cta::before{content:"";position:absolute;width:70vmax;height:70vmax;left:50%;top:-30vmax;translate:-50% 0;border-radius:50%;background:radial-gradient(var(--roble),transparent 65%);opacity:.7;z-index:-1}
+.cta h2{margin:16px auto 34px;max-width:820px}
+.cta p{margin-bottom:34px;opacity:.85}
+/* pie editorial */
+footer{padding:90px clamp(20px,5vw,70px) 28px;overflow:hidden}
+.cols{max-width:1200px;margin:0 auto 60px;display:flex;flex-wrap:wrap;gap:50px 90px;justify-content:space-between}
+.cols h4{font:500 .72rem Jost;letter-spacing:.28em;text-transform:uppercase;color:var(--arena);margin-bottom:16px}
+.cols a,.cols p{display:block;color:var(--lino);text-decoration:none;opacity:.8;margin-bottom:6px}
+.cols a:hover{opacity:1}
+.gigante{font:400 clamp(4rem,20vw,19rem)/.85 Tinos;letter-spacing:.04em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(237,230,219,.35);user-select:none;margin-bottom:6px;transition:.6s}
+.gigante:hover{color:var(--nuez);-webkit-text-stroke-color:var(--nuez)}
+.legal{text-align:center;font-size:.8rem;opacity:.5;padding-top:20px}
+/* aparecer al bajar */
+.rv{opacity:0;translate:0 34px;transition:opacity 1s,translate 1s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.b,.cinta div{animation:none}.rv{opacity:1;translate:none}}
+.aviso{position:fixed;bottom:12px;left:50%;translate:-50% 0;z-index:30;background:var(--lino);color:var(--nogal);padding:8px 16px;border-radius:99px;font-size:.78rem;box-shadow:0 6px 24px #0007}
+</style></head><body>
+<div class="aviso">Vista previa de propuesta · no es la página publicada</div>
+<nav><span class="m">SANVÉ</span><div><a href="#obras">Obras</a><a href="#proceso">Cómo trabajamos</a><a class="btn lleno" href="#cta">Cotizar</a></div></nav>
+
+<header>
+<i class="b b1"></i><i class="b b2"></i><i class="b b3"></i>
+<div><span class="et">Interiores a tu medida</span>
+<h1>Se ve antes.<br><em>Se vive</em> después.</h1>
+<p>Renovaciones y carpintería a medida en Cali, Yumbo y alrededores. Ves tu espacio en render antes de construirlo.</p>
+<a class="btn lleno" href="#obras">Ver las obras</a><a class="btn" href="#cta">Cotizar mi espacio</a></div>
+<span class="baja">Desliza ↓</span>
+</header>
+
+<div class="cinta"><div><span>Cocinas</span><span>Closets</span><span>Muebles a medida</span><span>Renovaciones</span><span>Render antes de construir</span><span>Cocinas</span><span>Closets</span><span>Muebles a medida</span><span>Renovaciones</span><span>Render antes de construir</span></div></div>
+
+<section id="obras"><div class="cab rv"><span class="et">Portafolio</span><h2>Obras hechas <em>a la medida</em> de cada espacio</h2></div>
+<div class="obras">
+<a class="obra rv"><img src="../prototipo/obras/3354.jpg" alt="Obra de Sanvé" loading="lazy"><span>Obra 01</span></a>
+<a class="obra rv"><img src="../prototipo/obras/7334.jpg" alt="Obra de Sanvé" loading="lazy"><span>Obra 02</span></a>
+<a class="obra rv"><img src="../prototipo/obras/4932.jpg" alt="Obra de Sanvé" loading="lazy"><span>Obra 03</span></a>
+<a class="obra rv"><img src="../prototipo/obras/9538.jpg" alt="Obra de Sanvé" loading="lazy"><span>Obra 04</span></a>
+<a class="obra rv"><img src="../prototipo/obras/1023.jpg" alt="Obra de Sanvé" loading="lazy"><span>Obra 05</span></a>
+</div></section>
+
+<section id="proceso"><div class="proc">
+<div class="izq rv"><span class="et">Cómo trabajamos</span><h2>De la idea a la <em>entrega</em></h2></div>
+<div>
+<div class="paso rv"><b>01</b><div><h3>Conversamos</h3><p>Nos cuentas qué espacio quieres transformar y cómo lo usas.</p></div></div>
+<div class="paso rv"><b>02</b><div><h3>Visita y medidas</h3><p>Conocemos el espacio y tomamos las medidas reales.</p></div></div>
+<div class="paso rv"><b>03</b><div><h3>Lo ves en render</h3><p>Tu diseño con medidas reales, antes de construirlo.</p></div></div>
+<div class="paso rv"><b>04</b><div><h3>Cotización a tu medida</h3><p>Materiales y valor, definidos para tu proyecto.</p></div></div>
+<div class="paso rv"><b>05</b><div><h3>Fabricación e instalación</h3><p>Te mantenemos al tanto del avance.</p></div></div>
+<div class="paso rv"><b>06</b><div><h3>Entrega</h3><p>Revisamos contigo cada detalle.</p></div></div>
+</div></div></section>
+
+<div class="cta rv" id="cta"><span class="et" style="color:var(--lino)">Empecemos</span>
+<h2>Cuéntanos tu idea y la <em style="color:var(--lino)">vemos</em> juntos</h2>
+<p>Visita y render: $20.000 por ambos, abonables al total de tu proyecto.</p>
+<a class="btn lleno" href="https://wa.me/573205827678" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+
+<footer>
+<div class="cols">
+<div><h4>Sanvé</h4><p>Interiores a tu medida</p><p>Cali, Yumbo y alrededores</p></div>
+<div><h4>Explorar</h4><a href="#obras">Obras</a><a href="#proceso">Cómo trabajamos</a><a href="#cta">Cotizar</a></div>
+<div><h4>Síguenos</h4><a href="https://www.instagram.com/sanve.interiores/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/573205827678" target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+<div class="gigante">SANVÉ</div>
+<p class="legal">Política de tratamiento de datos · © Sanvé</p>
+</footer>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body></html>
