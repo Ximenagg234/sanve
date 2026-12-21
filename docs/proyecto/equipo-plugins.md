@@ -5,10 +5,10 @@ Estado al 21 de diciembre de 2026: **ninguno está instalado**. Instalar un plug
 ## Diseño
 | Plugin | Candidato | Estado |
 |---|---|---|
-| UI UX Pro Max | nextlevelbuilder/ui-ux-pro-max-skill (166 mil) | Probable original |
+| ~~UI UX Pro Max~~ | ~~nextlevelbuilder/ui-ux-pro-max-skill~~ | **Instalado** |
 | Taste | leonxlnx/taste-skill | Sin verificar |
-| Impeccable | pbakaus/impeccable | Sin verificar |
-| Diagram Design | mahip-kakan/diagram-design (5) | Poco uso; revisar con cuidado |
+| ~~Impeccable~~ | ~~pbakaus/impeccable~~ | **Instalado** |
+| ~~Diagram Design~~ | ~~mahip-kakan/diagram-design~~ | **Instalado** |
 | Frontend Design | anthropics/claude-code (plugin oficial `frontend-design`) | Ya disponible en esta sesión |
 | Archify | tt-a1i/archify (112 mil) | Probable original |
 | Understand Anything | KnowifyLab/Understand-Anything (97 mil) | Probable original |
@@ -17,18 +17,18 @@ Estado al 21 de diciembre de 2026: **ninguno está instalado**. Instalar un plug
 | Plugin | Candidato | Estado |
 |---|---|---|
 | Superpowers | obra/superpowers (341 mil) | Original; ya disponible en esta sesión |
-| Ponytail | no encontré el original | **Pendiente: enlace de Ximena** |
+| ~~Ponytail~~ | ~~no encontré el original~~ | **Instalado** |
 | Caveman | JuliusBrussee/caveman (128 mil) | Trae proxy local e instaladores (`install.sh`, `install.ps1`); revisar antes |
 | Skills by Anthropic | anthropics/skills | Oficial |
 | Claude-Mem | thedotmack/claude-mem (123 mil) | Ver aviso de privacidad abajo |
 | ECC | affaan-m/everything-claude-code | Sin verificar (hay copias, p. ej. WorldFlowAI) |
-| Karpathy Skills | multica-ai/andrej-karpathy-skills (242 mil) | Es un solo `CLAUDE.md`; bajo riesgo |
+| ~~Karpathy Skills~~ | ~~multica-ai/andrej-karpathy-skills~~ | **Instalado** |
 | I Have ADHD | UditAkhourii/adhd (4,7 mil) | Dudoso: puede no ser el que Ximena busca |
 
 ## Construcción
 | Plugin | Candidato | Estado |
 |---|---|---|
-| Matt Pocock Skills | mattpocock/skills | El original no apareció en la búsqueda; las copias son forks, no usar |
+| ~~Matt Pocock Skills~~ | ~~mattpocock/skills~~ | **Instalado** |
 | GStack | garrytan/gstack | Sin verificar |
 | BMAD Method | bmad-code-org/BMAD-METHOD (57 mil) | Probable original |
 | GSD | gsd-build/get-shit-done | Sin verificar |
