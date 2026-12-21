@@ -11,6 +11,7 @@ Marca de renovaciones y carpintería a medida de Julián Sánchez (Cali, Yumbo y
 ## Repositorio
 - https://github.com/Ximenagg234/sanve (privado), rama principal `main`.
 - Trabajar cada cambio grande en una rama. Hacer commit y push solo cuando se pida.
+- Commits a nombre de Ximena, sin `Co-Authored-By` ni `Claude-Session`; mensaje en español, en primera persona y corto ("Agrego…", "Quito…").
 
 ## Decisiones aprobadas
 - Nombre: **Sanvé**. Descriptor: **Interiores a tu medida**. Eslogan en el mood board aprobado: "Se ve antes. Se vive después."
@@ -25,6 +26,7 @@ Marca de renovaciones y carpintería a medida de Julián Sánchez (Cali, Yumbo y
 - `docs/marca/logo/`: SVG conceptuales
 - `docs/marca/moodboard-sanve-completo.html`: referencia visual (`moodboard.html` y `moodboard-sanve.html` son exploración)
 - `docs/siguientes-pasos.md`
+- `docs/proyecto/`: PRD, sistema de diseño, arquitectura, guía de agentes, referencias y equipo de plugins
 
 ## Reglas
 - No inventar datos, cifras, testimonios ni años de experiencia.
